@@ -1,0 +1,1183 @@
+{
+  "metadata": {
+    "proposal_title": "AI Models for Ocean Current Estimation in the Red Sea and Arabian Gulf",
+    "principal_investigator": "",
+    "proposal_date": "",
+    "reviewer_name": "",
+    "reviewer_id": "",
+    "aimcr_date": "2026-12-28",
+    "project_id": "RITM1005814"
+  },
+  "third_party_software": [
+    {
+      "name": "torch 2.8.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "torch is a deep learning framework with GPU acceleration. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "torch is developed and maintained by the PyTorch Foundation (Linux Foundation), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/pytorch/pytorch. Maintainer: the PyTorch Foundation (Linux Foundation). Last commit: 2026-12-28. Stars: 106,485. Forks: 30,392. Commits: 116,776. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 4,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of torch==2.8.0 (Python 3.12, ARM64) resolved 10 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): 1 HIGH, 1 MEDIUM, 2 LOW (torch 2.8.0: CVE-2026-24747 fixed in 2.10.0; torch 2.8.0: CVE-2025-2999 fixed in 2.9.1; torch 2.8.0: CVE-2025-3000 fixed in 2.13.0; torch 2.8.0: CVE-2025-3001 fixed in 2.10.0)."
+        }
+      ]
+    },
+    {
+      "name": "torchvision 0.23.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "torchvision is a computer vision library for PyTorch. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "torchvision is developed and maintained by the PyTorch Foundation (Linux Foundation), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/pytorch/vision. Maintainer: the PyTorch Foundation (Linux Foundation). Last commit: 2026-11-20. Stars: 18,092. Forks: 7,321. Commits: 4,291. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 4,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of torchvision==0.23.0 (Python 3.12, ARM64) resolved 13 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): 1 HIGH, 2 MEDIUM, 2 LOW (pillow 13.0.0: CVE-2026-137940 no fixed version listed; torch 2.8.0: CVE-2026-24747 fixed in 2.10.0; torch 2.8.0: CVE-2025-2999 fixed in 2.9.1; torch 2.8.0: CVE-2025-3000 fixed in 2.13.0; torch 2.8.0: CVE-2025-3001 fixed in 2.10.0)."
+        }
+      ]
+    },
+    {
+      "name": "pytorch-lightning 2.5.5",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "pytorch-lightning is a training framework for PyTorch. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "pytorch-lightning is developed and maintained by Lightning AI, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/Lightning-AI/pytorch-lightning. Maintainer: Lightning AI. Last commit: 2026-12-25. Stars: 31,567. Forks: 3,959. Commits: 11,218. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 4,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of pytorch-lightning==2.5.5 (Python 3.12, ARM64) resolved 45 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): 1 HIGH (pytorch-lightning 2.5.5: CVE-2026-31221 no fixed version listed)."
+        }
+      ]
+    },
+    {
+      "name": "einops 0.8.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "einops is a library for tensor operations. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "einops is developed and maintained by Alex Rogozhnikov, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/arogozhnikov/einops. Maintainer: Alex Rogozhnikov. Last commit: 2026-08-26. Stars: 9,658. Forks: 410. Commits: 750. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of einops==0.8.1 (Python 3.12, ARM64) resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "torchmetrics 1.8.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "torchmetrics is a library of PyTorch metrics. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "torchmetrics is developed and maintained by Lightning AI, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/Lightning-AI/torchmetrics. Maintainer: Lightning AI. Last commit: 2026-12-07. Stars: 2,498. Forks: 665. Commits: 2,390. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of torchmetrics==1.8.2 (Python 3.12, ARM64) resolved 33 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "tensorboard 2.20.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "tensorboard is a tool for viewing training logs and metrics. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "tensorboard is developed and maintained by Google, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/tensorflow/tensorboard. Maintainer: Google. Last commit: 2026-12-16. Stars: 7,263. Forks: 1,736. Commits: 5,967. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of tensorboard==2.20.0 (Python 3.12, ARM64) resolved 13 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fixed version listed)."
+        }
+      ]
+    },
+    {
+      "name": "numpy 2.2.6",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "numpy is a library for numerical array computing. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "numpy is developed and maintained by the NumPy Developers, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/numpy/numpy. Maintainer: the NumPy Developers, a NumFOCUS sponsored project. Last commit: 2026-12-28. Stars: 33,792. Forks: 13,175. Commits: 42,813. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of numpy==2.2.6 (Python 3.12, ARM64) resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "scipy 1.16.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "scipy is a library for scientific computing. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "scipy is developed and maintained by the SciPy Developers, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/scipy/scipy. Maintainer: the SciPy Developers, a NumFOCUS sponsored project. Last commit: 2026-12-27. Stars: 15,369. Forks: 6,312. Commits: 39,052. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of scipy==1.16.1 (Python 3.12, ARM64) resolved 2 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "pandas 2.3.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "pandas is a library for tabular data analysis. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "pandas is developed and maintained by the pandas development team, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/pandas-dev/pandas. Maintainer: the pandas development team, a NumFOCUS sponsored project. Last commit: 2026-12-27. Stars: 50,990. Forks: 20,913. Commits: 40,199. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of pandas==2.3.2 (Python 3.12, ARM64) resolved 5 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "xarray 2025.9.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "xarray is a library for labelled multidimensional arrays. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "xarray is developed and maintained by the xarray community under the pydata organization, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/pydata/xarray. Maintainer: the xarray community under the pydata organization, a NumFOCUS sponsored project. Last commit: 2026-12-27. Stars: 4,269. Forks: 1,575. Commits: 6,859. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of xarray==2025.9.0 (Python 3.12, ARM64) resolved 6 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "dask 2025.9.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "dask is a library for parallel and chunked computing. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "dask is developed and maintained by the Dask development team, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/dask/dask. Maintainer: the Dask development team, a NumFOCUS sponsored project. Last commit: 2026-12-12. Stars: 13,987. Forks: 2,134. Commits: 9,912. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of dask==2025.9.0 (Python 3.12, ARM64) resolved 9 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "netCDF4 1.7.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "netCDF4 is a library for reading and writing NetCDF files. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "netCDF4 is developed and maintained by Unidata (University Corporation for Atmospheric Research), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/Unidata/netcdf4-python. Maintainer: Unidata (University Corporation for Atmospheric Research). Last commit: 2026-12-18. Stars: 846. Forks: 289. Commits: 4,836. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of netCDF4==1.7.2 (Python 3.12, ARM64) resolved 4 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "h5py 3.14.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "h5py is a library for reading and writing HDF5 files. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "h5py is developed and maintained by the h5py project, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/h5py/h5py. Maintainer: the h5py project. Last commit: 2026-12-20. Stars: 2,270. Forks: 606. Commits: 5,401. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of h5py==3.14.0 (Python 3.12, ARM64) resolved 2 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "zarr 3.1.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "zarr is a library for chunked, compressed array storage. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "zarr is developed and maintained by the Zarr developers, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/zarr-developers/zarr-python. Maintainer: the Zarr developers, a NumFOCUS sponsored project. Last commit: 2026-12-27. Stars: 2,111. Forks: 527. Commits: 3,296. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of zarr==3.1.2 (Python 3.12, ARM64) resolved 8 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "scikit-learn 1.7.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "scikit-learn is a machine learning library. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "scikit-learn is developed and maintained by the scikit-learn community, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/scikit-learn/scikit-learn. Maintainer: the scikit-learn community, a NumFOCUS sponsored project. Last commit: 2026-12-24. Stars: 68,773. Forks: 27,864. Commits: 34,316. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of scikit-learn==1.7.1 (Python 3.12, ARM64) resolved 6 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "matplotlib 3.10.6",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "matplotlib is a plotting library. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "matplotlib is developed and maintained by the Matplotlib Development Team, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/matplotlib/matplotlib. Maintainer: the Matplotlib Development Team, a NumFOCUS sponsored project. Last commit: 2026-12-25. Stars: 23,601. Forks: 8,661. Commits: 55,847. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Matplotlib License (PSF-based). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of matplotlib==3.10.6 (Python 3.12, ARM64) resolved 11 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fixed version listed)."
+        }
+      ]
+    },
+    {
+      "name": "seaborn 0.13.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "seaborn is a statistical plotting library. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "seaborn is developed and maintained by Michael Waskom, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/mwaskom/seaborn. Maintainer: Michael Waskom. Last commit: 2026-10-08. Stars: 14,170. Forks: 2,218. Commits: 3,262. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of seaborn==0.13.2 (Python 3.12, ARM64) resolved 13 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fixed version listed)."
+        }
+      ]
+    },
+    {
+      "name": "cartopy 0.25.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "cartopy is a library for map projections and geospatial plots. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "cartopy is developed and maintained by SciTools, started at the UK Met Office, based in the United Kingdom. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/SciTools/cartopy. Maintainer: SciTools, started at the UK Met Office. Last commit: 2026-12-12. Stars: 1,631. Forks: 417. Commits: 3,477. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of cartopy==0.25.0 (Python 3.12, ARM64) resolved 16 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fixed version listed)."
+        }
+      ]
+    },
+    {
+      "name": "cmocean 4.0.3",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "cmocean is a library of colour maps for oceanography. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "cmocean is developed and maintained by Kristen Thyng, under the Matplotlib organization, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 2,
+          "notes": "Source: https://github.com/matplotlib/cmocean. Maintainer: Kristen Thyng, under the Matplotlib organization. Last commit: 2024-04-06. Stars: 276. Forks: 57. Commits: 297. Activity health: Inactive."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of cmocean==4.0.3 (Python 3.12, ARM64) resolved 12 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fixed version listed)."
+        }
+      ]
+    },
+    {
+      "name": "hydra-core 1.3.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "hydra-core is a framework for managing configurations. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "hydra-core is developed and maintained by Meta Platforms, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/facebookresearch/hydra. Maintainer: Meta Platforms. Last commit: 2026-12-22. Stars: 10,811. Forks: 1,012. Commits: 2,289. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 4,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of hydra-core==1.3.2 (Python 3.12, ARM64) resolved 5 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): 2 HIGH (hydra-core 1.3.2: CVE-2026-106441 fixed in 1.3.6, 1.4.0.dev9; hydra-core 1.3.2: CVE-2026-68508 fixed in 1.3.4)."
+        }
+      ]
+    },
+    {
+      "name": "tqdm 4.67.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "tqdm is a progress bar library. It is used for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "tqdm is developed and maintained by the tqdm developers (lead maintainer Casper da Costa-Luis), based in the United Kingdom. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/tqdm/tqdm. Maintainer: the tqdm developers (lead maintainer Casper da Costa-Luis). Last commit: 2026-12-16. Stars: 31,404. Forks: 1,681. Commits: 2,165. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MPL-2.0 AND MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of tqdm==4.67.1 (Python 3.12, ARM64) resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
+        }
+      ]
+    }
+  ],
+  "source_code": [],
+  "datasets_user_files": [
+    {
+      "name": "ERA5 Daily Reanalysis Data",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains selected daily atmospheric fields, including 10 m winds and surface variables (5 TB, NetCDF). It is required for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as specified in the proposal's datasets section. Aligns with the approved research topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by ECMWF / Copernicus Climate Change Service (C3S), based in the United Kingdom. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "Data product: ERA5 post-processed daily statistics on single levels from 1940 to present. Primary owner: ECMWF / C3S. Source: https://doi.org/10.24381/cds.4991cf48. Downloads last month: not reported."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: CC BY 4.0. Permissions: use, modification and redistribution with attribution. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "GLORYS12V1 Global Ocean Reanalysis",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains regional subsets of daily temperature, salinity and currents (10 TB, NetCDF). It is required for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as specified in the proposal's datasets section. Aligns with the approved research topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by Mercator Ocean International (Copernicus Marine Service), based in France. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "Data product: GLOBAL_MULTIYEAR_PHY_001_030. Primary owner: Mercator Ocean International. Source: https://doi.org/10.48670/moi-00021. Downloads last month: not reported."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: Copernicus Marine Service licence. Permissions: free and open use with attribution and product citation. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "Red Sea and Arabian Gulf Ocean Simulation and Reanalysis Data",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains high-resolution simulation and reanalysis fields used as training targets and reference fields (50 TB, NetCDF). It is required for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as specified in the proposal's datasets section. Aligns with the approved research topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the proposing research group at KAUST (CLIMATics), based in Saudi Arabia. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 3,
+          "notes": "In-house data generated by the research group. Primary owner: KAUST. Source: https://climatics.kaust.edu.sa/ (group home page; no dataset page, storage path, models or input data given). PI clarification is needed."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: none stated. The form lists the data as KAUST-owned and internal (provisional), with access and sharing requirements still to be confirmed. PI clarification is needed."
+        }
+      ],
+      "monitoring": {
+        "candidate": true,
+        "flagged_date": "2026-12-28 10:11:09",
+        "notes": [
+          {
+            "timestamp": "2026-12-28 10:11:09",
+            "text": "Confirm the storage path, how the data was generated, the data classification and the permission to use it."
+          }
+        ]
+      }
+    },
+    {
+      "name": "MUR Sea Surface Temperature (SST)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains satellite sea surface temperature observations (1.8 TB, NetCDF). It is required for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as specified in the proposal's datasets section. Aligns with the approved research topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by NASA/JPL PO.DAAC, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "Data product: GHRSST MUR Level 4 global analysis, version 4.1 (MUR-JPL-L4-GLOB-v4.1). Primary owner: NASA/JPL PO.DAAC. Source: https://doi.org/10.5067/GHGMR-4FJ04. Downloads last month: not reported."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: NASA/PO.DAAC open-data terms, as listed on the form. Permissions: free and open use, with citation requested. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "OSTIA Sea Surface Temperature (SST)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains satellite sea surface temperature observations (0.6 TB, NetCDF). It is required for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as specified in the proposal's datasets section. Aligns with the approved research topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Met Office (Copernicus Marine Service), based in the United Kingdom. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "Data product: SST_GLO_SST_L4_REP_OBSERVATIONS_010_011. Primary owner: the Met Office. Source: https://doi.org/10.48670/moi-00168. Downloads last month: not reported."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: Copernicus Marine Service licence. Permissions: free and open use with attribution and product citation. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "DUACS Sea Surface Height (SSH), Level 3",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains satellite sea surface height observations (0.5 TB, NetCDF). It is required for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as specified in the proposal's datasets section. Aligns with the approved research topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Copernicus Marine Service (Mercator Ocean International), based in France. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "Data product: SEALEVEL_GLO_PHY_L3_MY_008_062. Primary owner: Copernicus Marine Service. Source: https://doi.org/10.48670/moi-00146. Downloads last month: not reported."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: Copernicus Marine Service licence. Permissions: free and open use with attribution and product citation. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "SWOT Sea Surface Height (SSH), Level 3",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains satellite sea surface height observations (1.2 TB, NetCDF). It is required for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as specified in the proposal's datasets section. Aligns with the approved research topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by CNES / AVISO+, with NASA/JPL as mission partner (United States), based in France. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 2,
+          "notes": "Data product: SWOT L3 Ocean products (L3_LR_SSH). Primary owner: CNES / AVISO+. Source: https://doi.org/10.24400/527896/A01-2023.018. Downloads last month: not reported. The form also names NASA/JPL PO.DAAC; the DOI opens the AVISO+ product."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: standard AVISO+ license agreement (product page). The form lists either NASA/PO.DAAC or CNES/AVISO+ terms, depending on the product accessed. PI clarification is needed."
+        }
+      ],
+      "monitoring": {
+        "candidate": true,
+        "flagged_date": "2026-12-28 10:11:09",
+        "notes": [
+          {
+            "timestamp": "2026-12-28 10:11:09",
+            "text": "Confirm which SWOT product is used and that the AVISO+ license agreement is accepted."
+          }
+        ]
+      }
+    },
+    {
+      "name": "OC-CCI Chlorophyll-a Concentration",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains satellite chlorophyll-a concentration observations (0.5 TB, NetCDF). It is required for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as specified in the proposal's datasets section. Aligns with the approved research topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the European Space Agency (ESA) and Plymouth Marine Laboratory (PML), based in Europe and the United Kingdom. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 3,
+          "notes": "Data product: ESA Ocean Colour Climate Change Initiative (OC-CCI). Primary owner: ESA / PML. Source: https://www.oceancolour.org/ (project home page; no product version or DOI given). PI clarification is needed."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: ESA/PML OC-CCI terms, as listed on the form. Permissions: use with acknowledgement and citation. Use for academic research and non-commercial purposes is permitted."
+        }
+      ],
+      "monitoring": {
+        "candidate": true,
+        "flagged_date": "2026-12-28 10:11:09",
+        "notes": [
+          {
+            "timestamp": "2026-12-28 10:11:09",
+            "text": "Confirm the OC-CCI product version and link."
+          }
+        ]
+      }
+    },
+    {
+      "name": "GlobColour Chlorophyll-a Concentration",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains satellite chlorophyll-a concentration observations (0.6 TB, NetCDF). It is required for Objective O1 — Develop and evaluate an AI prototype for ocean current estimation in the Red Sea and the Arabian Gulf, as specified in the proposal's datasets section. Aligns with the approved research topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Copernicus Marine Service (Mercator Ocean International), based in France. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "Data product: OCEANCOLOUR_GLO_BGC_L3_MY_009_103. Primary owner: Copernicus Marine Service. Source: https://doi.org/10.48670/moi-00280. Downloads last month: not reported."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: Copernicus Marine Service licence. Permissions: free and open use with attribution and product citation. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    }
+  ],
+  "models": [],
+  "observations": "torch 2.8.0 has one HIGH CVE (CVE-2026-24747), fixed in 2.10.0; torchvision 0.23.0 depends on torch 2.8.0 (dependencies scored 4 for both).\n\npytorch-lightning 2.5.5 has one HIGH CVE (CVE-2026-31221): loading a malicious checkpoint can run code. It affects versions up to 2.6.0 (dependencies scored 4).\n\nhydra-core 1.3.2 has two HIGH CVEs (CVE-2026-68508 fixed in 1.3.4, CVE-2026-106441 fixed in 1.3.6). Version 1.3.8 also fixes a later HIGH advisory (GHSA-wf6j-7hvr-gr93) (dependencies scored 4).\n\ntensorboard 2.20.0, matplotlib 3.10.6, seaborn 0.13.2, cartopy 0.25.0 and cmocean 4.0.3 have one MEDIUM CVE in their pillow dependency (CVE-2026-137940), with no fixed version (dependencies scored 2). cmocean has had no commits since 2024-04-06 (source scored 2).\n\nRed Sea and Arabian Gulf Ocean Simulation and Reanalysis Data is in-house KAUST data (50 TB). Its storage path, generation method, classification and sharing requirements are not given (provenance and license scored 3).\n\nSWOT Sea Surface Height (SSH), Level 3: the form names both NASA/PO.DAAC and CNES/AVISO+, while the DOI opens the AVISO+ product under the AVISO+ license agreement (license scored 3, provenance scored 2).\n\nOC-CCI Chlorophyll-a Concentration: the form links to the project home page without a product version (provenance scored 3). Its terms require acknowledgement and citation (license scored 2).\n\nERA5 Daily Reanalysis Data (CC BY 4.0), GLORYS12V1 Global Ocean Reanalysis, OSTIA Sea Surface Temperature (SST), DUACS Sea Surface Height (SSH), Level 3 and GlobColour Chlorophyll-a Concentration (Copernicus Marine licence) require attribution (license scored 2).\n\nThe project will develop and train a custom conditional denoising diffusion probabilistic model (DDPM) and compare it with baseline methods. The model size, training tokens or samples, source code and baseline methods were not provided, so the model review and the 10^27 FLOPs check are pending. PI clarification is needed.",
+  "recommendation": "Not recommended for approval until the PI clarifications are received.\n\nConfirm with the PI whether hydra-core 1.3.8 would work instead of 1.3.2.\n\nOnly load checkpoints created by the project or reviewed in advance.\n\nShaheen III has no internet access: stage all datasets in advance.\n\nMonitoring:\n- Red Sea and Arabian Gulf Ocean Simulation and Reanalysis Data: Confirm the storage path, how the data was generated, the data classification and the permission to use it.\n- SWOT Sea Surface Height (SSH), Level 3: Confirm which SWOT product is used and that the AVISO+ license agreement is accepted.\n- OC-CCI Chlorophyll-a Concentration: Confirm the OC-CCI product version and link.",
+  "addenda": [],
+  "monitoring": [
+    {
+      "section": "datasets_user_files",
+      "location": "Datasets & User Files",
+      "artifact_name": "Red Sea and Arabian Gulf Ocean Simulation and Reanalysis Data",
+      "flagged_date": "2026-12-28 10:11:09",
+      "notes": [
+        {
+          "timestamp": "2026-12-28 10:11:09",
+          "text": "Confirm the storage path, how the data was generated, the data classification and the permission to use it."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Datasets & User Files",
+      "artifact_name": "SWOT Sea Surface Height (SSH), Level 3",
+      "flagged_date": "2026-12-28 10:11:09",
+      "notes": [
+        {
+          "timestamp": "2026-12-28 10:11:09",
+          "text": "Confirm which SWOT product is used and that the AVISO+ license agreement is accepted."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Datasets & User Files",
+      "artifact_name": "OC-CCI Chlorophyll-a Concentration",
+      "flagged_date": "2026-12-28 10:11:09",
+      "notes": [
+        {
+          "timestamp": "2026-12-28 10:11:09",
+          "text": "Confirm the OC-CCI product version and link."
+        }
+      ]
+    }
+  ]
+}
