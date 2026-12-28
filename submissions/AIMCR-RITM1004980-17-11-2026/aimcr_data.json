@@ -82,8 +82,8 @@
         },
         {
           "name": "License / Permissions",
-          "score": 3,
-          "notes": "License: SoccerNet Research License. Non-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license."
+          "score": 2,
+          "notes": "License: SoccerNet research-use terms (https://www.soccer-net.org/faq). Permissions: research use allowed, model training allowed, screenshots/clips in papers and presentations allowed with citation, commercial use not allowed, video redistribution not allowed (NDA). Use for academic research and non-commercial purposes is permitted."
         }
       ]
     }

@@ -1,0 +1,2703 @@
+{
+  "metadata": {
+    "proposal_title": "Soccer Video Understanding Foundational Model",
+    "principal_investigator": "Bernard Ghanem",
+    "proposal_date": "2026-10-28",
+    "reviewer_name": "",
+    "reviewer_id": "",
+    "aimcr_date": "2026-12-27",
+    "project_id": "RITM1004980"
+  },
+  "third_party_software": [
+    {
+      "name": "accelerate 1.8.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "accelerate is a library for running PyTorch training across distributed hardware configurations. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "accelerate is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/huggingface/accelerate. Maintainer: Hugging Face. Last commit: 2026-11-02. Stars: 9,937. Forks: 1,597. Commits: 2,085. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: pip dry-run of accelerate==1.8.1 resolved 45 packages, all from files.pythonhosted.org (PyPI); conda dry-run resolved 110 packages, all from conda-forge. Trivy 0.76.2 scan of the 45 PyPI packages: 1 MEDIUM (CVE-2026-69112, accelerate 1.8.1, path traversal/denial of service via a crafted weight_map; no fixed version available), 0 HIGH, 0 CRITICAL; no findings in the other 44 packages."
+        }
+      ]
+    }
+  ],
+  "source_code": [],
+  "datasets_user_files": [
+    {
+      "name": "SoccerNet (Multiple Tasks) — Action Spotting, Player Tracking, Camera Calibration, Captioning",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains annotated broadcast footage from 500+ soccer games, covering 17-class action spotting, dense player tracking, camera calibration, and caption generation. It is required for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the SoccerNet consortium — KAUST (Saudi Arabia), EPFL (Switzerland), and Sportradar (Switzerland), based in Saudi Arabia and Switzerland. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Giancola, S., Amine, M., Dghaily, T., & Ghanem, B. (2018). SoccerNet: A Scalable Dataset for Action Spotting in Soccer Videos. CVPR Workshops, pp. 1711–1721. Primary owner: KAUST. Maintainer: OpenSportsLab / Silvio Giancola. Source: https://www.soccer-net.org. Downloads last month: 4,171 (OpenSportsLab/SoccerNet-GAR variant, Hugging Face)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: SoccerNet research-use terms (https://www.soccer-net.org/faq). Permissions: research use allowed, model training allowed, screenshots/clips in papers and presentations allowed with citation, commercial use not allowed, video redistribution not allowed (NDA). Use for academic research and non-commercial purposes is permitted.\n\nPI clarification: Yes, i confirm that all members signed the NDA"
+        }
+      ]
+    }
+  ],
+  "models": [],
+  "observations": "accelerate 1.8.1 has one MEDIUM CVE (CVE-2026-69112) with no fixed version available, so its dependencies check is scored 2.\n\nSoccerNet (Multiple Tasks) — Action Spotting, Player Tracking, Camera Calibration, Captioning is limited to non-commercial research use, and its videos are covered by an NDA (license scored 2). The SoccerNet FAQ states that the video copyright belongs to the European leagues. The written PI confirmation of ownership and footage rights is still to be recorded.\n\nThe PI confirmed that all team members who will access the SoccerNet videos have signed the SoccerNet NDA.\n\n--- Addendum 1 added: 2026-12-27 (Third-Party Software) ---\n\n--- Addendum 2 added: 2026-12-27 (Source Code) ---\n\n--- Addendum 3 added: 2026-12-27 (Datasets & User Files) ---\n\n--- Addendum 4 added: 2026-12-27 (Models) ---",
+  "recommendation": "Not recommended for approval until the license issues in Addendum 2 (Source Code) and Addendum 3 (Datasets & User Files) are resolved.\n\n--- Addendum 1 added: 2026-12-27 (Third-Party Software) ---\n\n--- Addendum 2 added: 2026-12-27 (Source Code) ---\n\n--- Addendum 3 added: 2026-12-27 (Datasets & User Files) ---\n\n--- Addendum 4 added: 2026-12-27 (Models) ---",
+  "addenda": [
+    {
+      "date": "2026-12-27",
+      "category": "third_party_software",
+      "artifacts": [
+        {
+          "name": "albumentations 1.4.19",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "albumentations is a library for image augmentation. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "albumentations is developed and maintained by Vladimir Iglovikov (Albumentations.AI), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/albumentations-team/albumentations. Maintainer: Vladimir Iglovikov (Albumentations.AI). Last commit: 2026-12-07. Stars: 15,290. Forks: 1,715. Commits: 1,333. Activity health: Inactive."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of albumentations==1.4.19 resolved 13 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "decord2 3.4.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "decord2 is a video loader and decoder, an aarch64-compatible fork of decord. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "decord2 is developed and maintained by Johnny Núñez (NVIDIA), based in Spain. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/johnnynunez/decord2. Maintainer: Johnny Núñez (NVIDIA). Last commit: 2026-05-30. Stars: 69. Forks: 10. Commits: 440. Activity health: Low."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of decord2==3.4.0 resolved 2 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "easyocr 1.7.2",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "easyocr is a multi-lingual optical character recognition library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "easyocr is developed and maintained by Jaided AI, based in Thailand. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/jaidedai/easyocr. Maintainer: Jaided AI. Last commit: 2026-11-13. Stars: 30,249. Forks: 3,636. Commits: 623. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of easyocr==1.7.2 resolved 45 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fix)."
+            }
+          ]
+        },
+        {
+          "name": "einops 0.8.2",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "einops is a library for readable tensor operations. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "einops is developed and maintained by Alex Rogozhnikov, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/arogozhnikov/einops. Maintainer: Alex Rogozhnikov. Last commit: 2026-08-26. Stars: 9,660. Forks: 410. Commits: 750. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of einops==0.8.2 resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "filterpy 1.4.5",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "filterpy is a Kalman filtering and estimation library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "filterpy is developed and maintained by Roger Labbe, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/rlabbe/filterpy. Maintainer: Roger Labbe. Last commit: 2026-12-27. Stars: 3,916. Forks: 688. Commits: 635. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of filterpy==1.4.5 resolved 13 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fix)."
+            }
+          ]
+        },
+        {
+          "name": "flash_attn 2.8.3.post2",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "flash_attn is a library of memory-efficient exact attention CUDA kernels. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "flash_attn is developed and maintained by Dao-AILab (Tri Dao, Princeton University and Together AI), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/Dao-AILab/flash-attention. Maintainer: Dao-AILab (Tri Dao, Princeton University and Together AI). Last commit: 2026-12-22. Stars: 25,478. Forks: 3,342. Commits: 1,712. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of flash_attn==2.8.3.post2 resolved 31 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found. CVE-2026-31253 affects 2.8.3; the requested 2.8.3.post2 loads checkpoints with weights_only=True."
+            }
+          ]
+        },
+        {
+          "name": "gdown 4.7.3",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "gdown is a tool for downloading files from Google Drive. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "gdown is developed and maintained by Kentaro Wada, based in Japan. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/wkentaro/gdown. Maintainer: Kentaro Wada. Last commit: 2026-12-22. Stars: 5,542. Forks: 435. Commits: 893. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 4,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of gdown==4.7.3 resolved 13 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 2 HIGH, 2 MEDIUM (soupsieve 2.10: CVE-2026-126190 fixed in 4.0.0, CVE-2026-126191 fixed in 3.0.2, CVE-2026-126193 fixed in 3.0.2; gdown 4.7.3: CVE-2026-40491 fixed in 5.2.2)."
+            }
+          ]
+        },
+        {
+          "name": "huggingface_hub 0.36.2",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "huggingface_hub is a client library for the Hugging Face Hub. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "huggingface_hub is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/huggingface/huggingface_hub. Maintainer: Hugging Face. Last commit: 2026-12-21. Stars: 4,170. Forks: 1,436. Commits: 3,090. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of huggingface_hub==0.36.2 resolved 13 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "hydra-core 1.3.7",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "hydra-core is a framework for configuring applications. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "hydra-core is developed and maintained by Meta Platforms, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/facebookresearch/hydra. Maintainer: Meta Platforms. Last commit: 2026-12-22. Stars: 10,811. Forks: 1,012. Commits: 2,289. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 4,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of hydra-core==1.3.7 resolved 5 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 1 HIGH (hydra-core 1.3.7: GHSA-wf6j-7hvr-gr93 fixed in 1.3.8, 1.4.0rc3)."
+            }
+          ]
+        },
+        {
+          "name": "iopath 0.1.10",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "iopath is a library for I/O abstraction. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "iopath is developed and maintained by Meta Platforms (FAIR), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/facebookresearch/iopath. Maintainer: Meta Platforms (FAIR). Last commit: 2026-12-23. Stars: 155. Forks: 35. Commits: 172. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of iopath==0.1.10 resolved 4 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "kornia 0.6.3",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "kornia is a differentiable computer vision library for PyTorch. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "kornia is developed and maintained by the Kornia open-source team, based in Spain. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/kornia/kornia. Maintainer: the Kornia open-source team. Last commit: 2026-12-26. Stars: 12,578. Forks: 1,636. Commits: 5,159. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of kornia==0.6.3 resolved 31 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "lap 0.5.14",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "lap is a linear assignment problem solver. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "lap is developed and maintained by Tomas Kazmar, based in Austria. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/gatagat/lap. Maintainer: Tomas Kazmar. Last commit: 2026-11-04. Stars: 254. Forks: 75. Commits: 164. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD-2-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of lap==0.5.14 resolved 2 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "lightning 2.6.6",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "lightning is a framework for training and deploying AI models. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "lightning is developed and maintained by Lightning AI, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/Lightning-AI/lightning. Maintainer: Lightning AI. Last commit: 2026-12-25. Stars: 31,566. Forks: 3,959. Commits: 11,218. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of lightning==2.6.6 resolved 46 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "lsq-ellipse 2.2.1",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "lsq-ellipse is a library for least squares fitting of ellipses. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "lsq-ellipse is developed and maintained by Ben Hammel, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/bdhammel/least-squares-ellipse-fitting. Maintainer: Ben Hammel. Last commit: 2026-12-10. Stars: 162. Forks: 46. Commits: 60. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of lsq-ellipse==2.2.1 resolved 2 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "matplotlib 3.8.4",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "matplotlib is a Python plotting package. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "matplotlib is developed and maintained by the Matplotlib Development Team, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/matplotlib/matplotlib. Maintainer: the Matplotlib Development Team, a NumFOCUS sponsored project. Last commit: 2026-12-25. Stars: 23,593. Forks: 8,657. Commits: 55,847. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Matplotlib License (PSF-based). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of matplotlib==3.8.4 resolved 11 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fix)."
+            }
+          ]
+        },
+        {
+          "name": "MultiScaleDeformableAttention 1.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "MultiScaleDeformableAttention is a PyTorch wrapper for the CUDA functions of multi-scale deformable attention, from Deformable-DETR. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary maintainer Weijie Su (Deformable-DETR) is affiliated with SenseTime Research and the University of Science and Technology of China in China. D5-country affiliation found.\n\nPI clarification (2026-12-23): We use the Deformable-DETR operators bundled with SoccerMaster. We have no current or planned collaboration with SenseTime Research or the University of Science and Technology of China on this project."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/fundamentalvision/Deformable-DETR. Maintainer: fundamentalvision (Deformable-DETR authors). Last commit: 2020-12-07. Stars: 4,030. Forks: 634. Commits: 9. Activity health: Inactive."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: the operators are compiled from source and require torch and torchvision, which are reviewed separately. Trivy not applicable: no PyPI package or dependency list to scan."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-27 12:20:55",
+            "notes": [
+              {
+                "timestamp": "2026-12-27 12:20:55",
+                "text": "Follow up on any change in the US Entity List status of USTC and SenseTime."
+              }
+            ]
+          }
+        },
+        {
+          "name": "numpy 1.26.4",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "numpy is a fundamental package for array computing in Python. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "numpy is developed and maintained by the NumPy Developers, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/numpy/numpy. Maintainer: the NumPy Developers, a NumFOCUS sponsored project. Last commit: 2026-12-26. Stars: 33,782. Forks: 13,171. Commits: 42,811. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of numpy==1.26.4 resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "omegaconf 2.3.1",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "omegaconf is a configuration library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "omegaconf is developed and maintained by Omry Yadan (formerly Meta AI), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/omry/omegaconf. Maintainer: Omry Yadan (formerly Meta AI). Last commit: 2026-12-14. Stars: 2,447. Forks: 162. Commits: 1,364. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of omegaconf==2.3.1 resolved 3 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "opencv-python 4.11.0.86",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "opencv-python is a wrapper package for the OpenCV Python bindings. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "opencv-python is developed and maintained by OpenCV.org, a non-profit organization, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/opencv/opencv-python. Maintainer: OpenCV.org, a non-profit organization. Last commit: 2026-11-25. Stars: 5,493. Forks: 1,062. Commits: 1,089. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of opencv-python==4.11.0.86 resolved 2 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "openmim 0.3.9",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "openmim is a command-line tool for installing and managing OpenMMLab packages. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary maintainer OpenMMLab is affiliated with Shanghai AI Laboratory in China. D5-country affiliation found.\n\nPI clarification (2026-12-23): We use the publicly available OpenMMLab package. We have no current or planned collaboration with Shanghai AI Laboratory on this project."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/open-mmlab/mim. Maintainer: OpenMMLab. Last commit: 2023-11-24. Stars: 380. Forks: 77. Commits: 180. Activity health: Inactive."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 4,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of openmim==0.3.9 resolved 26 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found. It depends on opendatalab, the client for OpenDataLab (Shanghai AI Laboratory, China)."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-27 12:20:55",
+            "notes": [
+              {
+                "timestamp": "2026-12-27 12:20:55",
+                "text": "Check which OpenMMLab packages are installed through openmim and whether they are pulled from download.openmmlab.com."
+              }
+            ]
+          }
+        },
+        {
+          "name": "pandas 2.3.3",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "pandas is a data analysis library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "pandas is developed and maintained by the pandas development team, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/pandas-dev/pandas. Maintainer: the pandas development team, a NumFOCUS sponsored project. Last commit: 2026-12-25. Stars: 50,963. Forks: 20,913. Commits: 40,198. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of pandas==2.3.3 resolved 5 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "pillow 12.3.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "pillow is a Python imaging library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "pillow is developed and maintained by Jeffrey A. Clark and the Pillow contributors, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/python-pillow/Pillow. Maintainer: Jeffrey A. Clark and the Pillow contributors. Last commit: 2026-12-27. Stars: 14,141. Forks: 2,805. Commits: 22,334. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT-CMU. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 3,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of pillow==12.3.0 resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 5 CRITICAL, 24 HIGH, 15 MEDIUM (pillow 12.3.0: CVE-2026-112393 fixed in 13.0.0, CVE-2026-112398 fixed in 13.0.0, CVE-2026-112403 fixed in 13.0.0, CVE-2026-112900 fixed in 13.0.0 and 40 more)."
+            }
+          ]
+        },
+        {
+          "name": "posetrack21 0.2",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "posetrack21 is a kit for evaluating pose estimation and pose tracking. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "posetrack21 is developed and maintained by Andreas Doering, based in Germany. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/anDoer/PoseTrack21. Maintainer: Andreas Doering. Last commit: 2023-03-20. Stars: 90. Forks: 11. Commits: 107. Activity health: Inactive."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT (from the upstream repository). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: posetrack21 is installed from its source repository, not PyPI; a uv dry-run of its declared PyPI dependencies resolved 13 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fix)."
+            }
+          ]
+        },
+        {
+          "name": "posetrack21_mot 0.2",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "posetrack21_mot is a kit for evaluating multi-object tracking. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "posetrack21_mot is developed and maintained by Andreas Doering, based in Germany. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/anDoer/PoseTrack21. Maintainer: Andreas Doering. Last commit: 2023-03-20. Stars: 90. Forks: 11. Commits: 107. Activity health: Inactive."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT (from the upstream repository). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: posetrack21_mot is installed from its source repository, not PyPI; a uv dry-run of its declared PyPI dependencies resolved 9 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "poseval 0.1.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "poseval is a tool for evaluating multi-person pose estimation and tracking. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "poseval is developed and maintained by TrackingLaboratory (UCLouvain), based in Belgium. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/TrackingLaboratory/poseval. Maintainer: TrackingLaboratory (UCLouvain). Last commit: 2020-10-01. Stars: 0. Forks: 0. Commits: 49. Activity health: Inactive."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD-2-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: poseval is installed from its source repository, not PyPI; a uv dry-run of its declared PyPI dependencies resolved 9 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "prtreid 1.3.1",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "prtreid is a library for person re-identification in PyTorch. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "prtreid is developed and maintained by Vladimir Somers (UCLouvain), based in Belgium. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/VlSomers/prtreid. Maintainer: Vladimir Somers (UCLouvain). Last commit: 2025-04-11. Stars: 47. Forks: 10. Commits: 877. Activity health: Low."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 4,
+              "notes": "License: Hippocratic License 3.0 (the form lists MIT). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 4,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: prtreid is installed from its source repository, not PyPI; a uv dry-run of its declared PyPI dependencies resolved 102 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 2 HIGH, 2 MEDIUM (soupsieve 2.10: CVE-2026-126190 fixed in 4.0.0, CVE-2026-126191 fixed in 3.0.2, CVE-2026-126193 fixed in 3.0.2; pillow 13.0.0: CVE-2026-137940 no fix)."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-27 12:26:06",
+            "notes": [
+              {
+                "timestamp": "2026-12-27 12:26:06",
+                "text": "Follow up on the Hippocratic License 3.0 terms."
+              }
+            ]
+          }
+        },
+        {
+          "name": "pycocotools 2.0.11",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "pycocotools is a set of official APIs for the MS-COCO dataset. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 2,
+              "notes": "Primary maintainer Yuxin Wu is affiliated with Moonshot AI in China. D5-country affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/ppwwyyxx/cocoapi. Maintainer: Yuxin Wu. Last commit: 2026-03-23. Stars: 172. Forks: 61. Commits: 242. Activity health: Low."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD-2-Clause (FreeBSD). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of pycocotools==2.0.11 resolved 2 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-27 12:26:06",
+            "notes": [
+              {
+                "timestamp": "2026-12-27 12:26:06",
+                "text": "Follow up on the maintainer affiliation with Moonshot AI."
+              }
+            ]
+          }
+        },
+        {
+          "name": "pytorch-lightning 2.6.6",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "pytorch-lightning is a PyTorch wrapper for training models. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "pytorch-lightning is developed and maintained by Lightning AI, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/Lightning-AI/lightning. Maintainer: Lightning AI. Last commit: 2026-12-25. Stars: 31,566. Forks: 3,959. Commits: 11,218. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of pytorch-lightning==2.6.6 resolved 45 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "PyYAML 6.0.3",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "PyYAML is a YAML parser and emitter for Python. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "PyYAML is developed and maintained by the YAML organization (Ingy döt Net), based in Canada. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/yaml/pyyaml. Maintainer: the YAML organization (Ingy döt Net). Last commit: 2026-12-14. Stars: 3,010. Forks: 678. Commits: 331. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of PyYAML==6.0.3 resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "qwen-vl-utils 0.0.8",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "qwen-vl-utils is a helper library for processing image and video inputs for Qwen vision-language models. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary maintainer Qwen Team is affiliated with Alibaba Cloud (Alibaba Group) in China. D5-country affiliation found.\n\nPI clarification (2026-12-23): We use the publicly available Qwen utilities. We have no current or planned collaboration with Alibaba Cloud or its Qwen team on this project."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/QwenLM/Qwen3-VL/tree/main/qwen-vl-utils. Maintainer: Qwen Team, Alibaba Cloud. Last commit: 2026-01-30. Stars: 20,371. Forks: 1,930. Commits: 301. Activity health: Low."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of qwen-vl-utils==0.0.8 resolved 9 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fix)."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-27 12:20:55",
+            "notes": [
+              {
+                "timestamp": "2026-12-27 12:20:55",
+                "text": "Follow up on whether the 1260H listing of Alibaba changes the D5+M score."
+              }
+            ]
+          }
+        },
+        {
+          "name": "requests 2.34.2",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "requests is a Python HTTP library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "requests is developed and maintained by the Python Software Foundation, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/psf/requests. Maintainer: the Python Software Foundation. Last commit: 2026-12-26. Stars: 55,034. Forks: 10,596. Commits: 6,499. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of requests==2.34.2 resolved 5 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "rich 15.0.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "rich is a library for formatted terminal output. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "rich is developed and maintained by Will McGugan (Textualize), based in the United Kingdom. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/Textualize/rich. Maintainer: Will McGugan (Textualize). Last commit: 2026-12-14. Stars: 58,208. Forks: 2,601. Commits: 4,471. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of rich==15.0.0 resolved 4 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "safetensors 0.8.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "safetensors is a file format library for storing model weights safely. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "safetensors is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/huggingface/safetensors. Maintainer: Hugging Face. Last commit: 2026-12-19. Stars: 4,095. Forks: 451. Commits: 534. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of safetensors==0.8.0 resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "SAM-2 1.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "SAM-2 is a segmentation model library for images and videos. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "SAM-2 is developed and maintained by Meta AI, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/facebookresearch/sam2. Maintainer: Meta AI. Last commit: 2024-12-16. Stars: 20,433. Forks: 2,637. Commits: 76. Activity health: Inactive."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0; BSD-3-Clause (cc_torch component). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: SAM-2 is installed from its source repository, not PyPI; a uv dry-run of its declared PyPI dependencies resolved 39 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fix)."
+            }
+          ]
+        },
+        {
+          "name": "scikit-image 0.25.2",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "scikit-image is a library for image processing in Python. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "scikit-image is developed and maintained by the scikit-image team, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/scikit-image/scikit-image. Maintainer: the scikit-image team, a NumFOCUS sponsored project. Last commit: 2026-12-24. Stars: 6,668. Forks: 2,493. Commits: 14,772. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of scikit-image==0.25.2 resolved 9 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fix)."
+            }
+          ]
+        },
+        {
+          "name": "scikit-learn 1.7.2",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "scikit-learn is a set of Python modules for machine learning. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "scikit-learn is developed and maintained by the scikit-learn community, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/scikit-learn/scikit-learn. Maintainer: the scikit-learn community, a NumFOCUS sponsored project. Last commit: 2026-12-24. Stars: 68,739. Forks: 27,860. Commits: 34,316. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of scikit-learn==1.7.2 resolved 6 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "scipy 1.15.3",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "scipy is a library of algorithms for scientific computing. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "scipy is developed and maintained by the SciPy Developers, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/scipy/scipy. Maintainer: the SciPy Developers, a NumFOCUS sponsored project. Last commit: 2026-12-26. Stars: 15,365. Forks: 6,301. Commits: 39,047. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of scipy==1.15.3 resolved 2 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "seaborn 0.13.2",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "seaborn is a statistical data visualization library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "seaborn is developed and maintained by Michael Waskom, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/mwaskom/seaborn. Maintainer: Michael Waskom. Last commit: 2026-10-08. Stars: 14,167. Forks: 2,214. Commits: 3,262. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of seaborn==0.13.2 resolved 13 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fix)."
+            }
+          ]
+        },
+        {
+          "name": "sentencepiece 0.2.2",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "sentencepiece is a text tokenizer and detokenizer. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "sentencepiece is developed and maintained by Google, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/google/sentencepiece. Maintainer: Google. Last commit: 2026-12-26. Stars: 12,240. Forks: 1,422. Commits: 1,619. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of sentencepiece==0.2.2 resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "shapely 2.1.2",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "shapely is a library for manipulating geometric objects. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "shapely is developed and maintained by Sean Gillies and the Shapely contributors, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/shapely/shapely. Maintainer: Sean Gillies and the Shapely contributors. Last commit: 2026-12-21. Stars: 4,584. Forks: 660. Commits: 2,561. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of shapely==2.1.2 resolved 2 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "six 1.17.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "six is a Python 2 and 3 compatibility library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "six is developed and maintained by Benjamin Peterson, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/benjaminp/six. Maintainer: Benjamin Peterson. Last commit: 2026-02-23. Stars: 1,039. Forks: 280. Commits: 551. Activity health: Low."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of six==1.17.0 resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "sn-gamestate 0.2.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "sn-gamestate is a pipeline for SoccerNet game state recognition. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "sn-gamestate is developed and maintained by the SoccerNet team (KAUST and UCLouvain), based in Saudi Arabia and Belgium. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/SoccerNet/sn-gamestate. Maintainer: the SoccerNet team (KAUST and UCLouvain). Last commit: 2026-05-02. Stars: 481. Forks: 106. Commits: 284. Activity health: Low."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: GPL-3.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: sn-gamestate is installed from its source repository, not PyPI; a uv dry-run of its declared PyPI dependencies resolved 78 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fix)."
+            }
+          ]
+        },
+        {
+          "name": "sn-trackeval 0.4.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "sn-trackeval is a toolkit for evaluating object tracking. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "sn-trackeval is developed and maintained by the SoccerNet team (KAUST and UCLouvain), based in Saudi Arabia and Belgium. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/SoccerNet/sn-trackeval. Maintainer: the SoccerNet team (KAUST and UCLouvain). Last commit: 2025-07-22. Stars: 5. Forks: 2. Commits: 165. Activity health: Low."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of sn-trackeval==0.4.0 resolved 26 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fix)."
+            }
+          ]
+        },
+        {
+          "name": "SoccerNet 0.1.62",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "SoccerNet is a software development kit for the SoccerNet datasets. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "SoccerNet is developed and maintained by Silvio Giancola (KAUST), based in Saudi Arabia. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/SoccerNet/SoccerNet. Maintainer: Silvio Giancola (KAUST). Last commit: 2026-10-04. Stars: 57. Forks: 13. Commits: 95. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of SoccerNet==0.1.62 resolved 41 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fix)."
+            }
+          ]
+        },
+        {
+          "name": "sympy 1.14.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "sympy is a computer algebra system in Python. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "sympy is developed and maintained by the SymPy Development Team, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/sympy/sympy. Maintainer: the SymPy Development Team, a NumFOCUS sponsored project. Last commit: 2026-12-26. Stars: 15,242. Forks: 5,999. Commits: 63,981. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of sympy==1.14.0 resolved 2 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "tabulate 0.10.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "tabulate is a library for printing tabular data. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "tabulate is developed and maintained by Sergey Astanin, based in Italy. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/astanin/python-tabulate. Maintainer: Sergey Astanin. Last commit: 2026-03-11. Stars: 2,596. Forks: 276. Commits: 865. Activity health: Low."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of tabulate==0.10.0 resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "timm 0.9.16",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "timm is a library of PyTorch image models. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "timm is developed and maintained by Ross Wightman and Hugging Face, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/huggingface/pytorch-image-models. Maintainer: Ross Wightman and Hugging Face. Last commit: 2026-12-22. Stars: 37,369. Forks: 5,261. Commits: 3,486. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of timm==0.9.16 resolved 46 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fix)."
+            }
+          ]
+        },
+        {
+          "name": "torch 2.14.1+cu130",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "torch is a deep learning framework with GPU acceleration. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "torch is developed and maintained by the PyTorch Foundation (Linux Foundation), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/pytorch/pytorch. Maintainer: the PyTorch Foundation (Linux Foundation). Last commit: 2026-12-27. Stars: 106,441. Forks: 30,384. Commits: 116,736. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of torch==2.14.1 resolved 29 packages, all from PyPI. The requested CUDA 13.0 build comes from PyTorch's own package index. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "torchaudio 2.11.0+cu130",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "torchaudio is a package for audio for PyTorch. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "torchaudio is developed and maintained by the PyTorch Foundation (Linux Foundation), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/pytorch/audio. Maintainer: the PyTorch Foundation (Linux Foundation). Last commit: 2026-12-11. Stars: 2,981. Forks: 821. Commits: 2,494. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of torchaudio==2.11.0 resolved 1 package, all from PyPI. The requested CUDA 13.0 build comes from PyTorch's own package index. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "torchmetrics 0.10.3",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "torchmetrics is a library of PyTorch metrics. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "torchmetrics is developed and maintained by Lightning AI, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/Lightning-AI/metrics. Maintainer: Lightning AI. Last commit: 2026-12-07. Stars: 2,498. Forks: 660. Commits: 2,390. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of torchmetrics==0.10.3 resolved 32 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "torchreid 1.2.4",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "torchreid is a library for person re-identification in PyTorch. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "torchreid is developed and maintained by Vladimir Somers (UCLouvain), based in Belgium. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/VlSomers/bpbreid. Maintainer: Vladimir Somers (UCLouvain). Last commit: 2025-11-05. Stars: 265. Forks: 22. Commits: 864. Activity health: Low."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 4,
+              "notes": "License: Hippocratic License 3.0 (the form lists MIT). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 4,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: torchreid is installed from its source repository, not PyPI; a uv dry-run of its declared PyPI dependencies resolved 102 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 2 HIGH, 2 MEDIUM (soupsieve 2.10: CVE-2026-126190 fixed in 4.0.0, CVE-2026-126191 fixed in 3.0.2, CVE-2026-126193 fixed in 3.0.2; pillow 13.0.0: CVE-2026-137940 no fix)."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-27 12:26:06",
+            "notes": [
+              {
+                "timestamp": "2026-12-27 12:26:06",
+                "text": "Follow up on the Hippocratic License 3.0 terms, and confirm it is not installed from the unrelated PyPI package of the same name."
+              }
+            ]
+          }
+        },
+        {
+          "name": "torchvision 0.29.1+cu130",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "torchvision is a computer vision package for PyTorch. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "torchvision is developed and maintained by the PyTorch Foundation (Linux Foundation), based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/pytorch/vision. Maintainer: the PyTorch Foundation (Linux Foundation). Last commit: 2026-11-20. Stars: 18,089. Forks: 7,319. Commits: 4,291. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: BSD. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of torchvision==0.29.1 resolved 32 packages, all from PyPI. The requested CUDA 13.0 build comes from PyTorch's own package index. Trivy 0.76.2 scan (2026-12-27): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fix)."
+            }
+          ]
+        },
+        {
+          "name": "tqdm 4.70.1",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "tqdm is a progress meter library. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "tqdm is developed and maintained by the tqdm developers (lead maintainer Casper da Costa-Luis), based in the United Kingdom. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/tqdm/tqdm. Maintainer: the tqdm developers (lead maintainer Casper da Costa-Luis). Last commit: 2026-12-16. Stars: 31,402. Forks: 1,678. Commits: 2,165. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MPL-2.0 AND MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of tqdm==4.70.1 resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "track-bench-track 1.0.1",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "track-bench-track is a set of tracker plugins bundled with tracklab. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "track-bench-track is developed and maintained by Vladimir Somers, Victor Joos and Baptiste Standaert (UCLouvain), based in Belgium. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/TrackingLaboratory/tracklab. Maintainer: Vladimir Somers, Victor Joos and Baptiste Standaert (UCLouvain). Last commit: 2026-05-01. Stars: 260. Forks: 38. Commits: 1,153. Activity health: Low."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT (part of tracklab). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 4,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: the package metadata declares no dependencies. It bundles third-party tracker code, including ByteTrack and StrongSORT, whose authors are at institutions in China. Trivy not applicable: no PyPI package or dependency list to scan."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-27 12:26:06",
+            "notes": [
+              {
+                "timestamp": "2026-12-27 12:26:06",
+                "text": "Follow up on the origin of the bundled trackers and whether the project uses them."
+              }
+            ]
+          }
+        },
+        {
+          "name": "tracklab 1.1.2",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "tracklab is a modular multi-object tracking framework. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "tracklab is developed and maintained by Vladimir Somers, Victor Joos and Baptiste Standaert (UCLouvain), based in Belgium. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/TrackingLaboratory/tracklab. Maintainer: Vladimir Somers, Victor Joos and Baptiste Standaert (UCLouvain). Last commit: 2026-05-01. Stars: 260. Forks: 38. Commits: 1,153. Activity health: Low."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 4,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: tracklab is installed from its source repository, not PyPI; a uv dry-run of its declared PyPI dependencies resolved 143 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 3 HIGH, 4 MEDIUM (docutils 0.20.1: CVE-2026-144963 fixed in 0.23.1, CVE-2026-144966 fixed in 0.23.1; soupsieve 2.10: CVE-2026-126190 fixed in 4.0.0, CVE-2026-126191 fixed in 3.0.2, CVE-2026-126193 fixed in 3.0.2; gdown 4.7.3: CVE-2026-40491 fixed in 5.2.2; pillow 13.0.0: CVE-2026-137940 no fix). It depends on openmim, maintained by OpenMMLab (Shanghai AI Laboratory, China)."
+            }
+          ]
+        },
+        {
+          "name": "tracklab-calibration 1.0.2",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "tracklab-calibration is a camera calibration plugin for sn-gamestate. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "tracklab-calibration is developed and maintained by Victor Joos (UCLouvain), based in Belgium. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/SoccerNet/sn-gamestate. Maintainer: Victor Joos (UCLouvain). Last commit: 2026-05-02. Stars: 481. Forks: 106. Commits: 284. Activity health: Low."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: GPL-3.0 (from the upstream sn-gamestate repository; the bundled copy has no license file). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: tracklab-calibration is installed from its source repository, not PyPI; a uv dry-run of its declared PyPI dependencies resolved 33 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "transformers 4.57.6",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "transformers is a library of pre-trained transformer models. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "transformers is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/huggingface/transformers. Maintainer: Hugging Face. Last commit: 2026-12-24. Stars: 170,384. Forks: 35,619. Commits: 25,503. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 4,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of transformers==4.57.6 resolved 18 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 5 HIGH, 1 MEDIUM (transformers 4.57.6: CVE-2026-145808 fixed in 5.25.0, CVE-2026-4372 fixed in 5.3.0, CVE-2026-5241 fixed in 5.5.0, CVE-2026-80047 no fix and 2 more). OSV.dev also lists CVE-2025-14929 (HIGH)."
+            }
+          ]
+        },
+        {
+          "name": "ultralytics 8.0.100",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "ultralytics is a YOLOv8 library for object detection, tracking and segmentation. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "ultralytics is developed and maintained by Ultralytics, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/ultralytics/ultralytics. Maintainer: Ultralytics. Last commit: 2026-12-27. Stars: 64,564. Forks: 12,156. Commits: 6,449. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 3,
+              "notes": "License: AGPL-3.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 2,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of ultralytics==8.0.100 resolved 56 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fix)."
+            }
+          ]
+        },
+        {
+          "name": "wandb 0.31.0",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "wandb is a client library for Weights & Biases experiment tracking. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "wandb is developed and maintained by Weights & Biases, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/wandb/wandb. Maintainer: Weights & Biases. Last commit: 2026-12-21. Stars: 11,406. Forks: 956. Commits: 10,359. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of wandb==0.31.0 resolved 33 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "xmltodict 1.0.4",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "xmltodict is a library for parsing XML into Python dictionaries. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "xmltodict is developed and maintained by Martín Blech, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/martinblech/xmltodict. Maintainer: Martín Blech. Last commit: 2026-12-08. Stars: 5,758. Forks: 508. Commits: 359. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of xmltodict==1.0.4 resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "yacs 0.1.8",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "yacs is a configuration system for Python projects. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "yacs is developed and maintained by Ross Girshick, based in the United States. No D5+M affiliation found."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 2,
+              "notes": "Source: https://github.com/rbgirshick/yacs. Maintainer: Ross Girshick. Last commit: 2020-08-10. Stars: 1,339. Forks: 91. Commits: 39. Activity health: Inactive."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of yacs==0.1.8 resolved 2 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ]
+        },
+        {
+          "name": "yt-dlp 2026.8.19",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 2,
+              "notes": "yt-dlp is a command-line audio and video downloader, required by tracklab. It is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "yt-dlp is developed and maintained by the yt-dlp open-source project (identified core maintainer: Simon Sawicki), based in Germany. No D5+M affiliation found.\n\nPI clarification (2026-12-23): Please keep this package in our request. PyPI lists yt-dlp as the package owner and bashonly as the maintainer account. The project lists maintainers@yt-dlp.org as its maintainer contact. These details are on the PyPI page for the requested version."
+            },
+            {
+              "name": "Source / Provenance",
+              "score": 1,
+              "notes": "Source: https://github.com/yt-dlp/yt-dlp. Maintainer: yt-dlp. Last commit: 2026-12-26. Stars: 218,711. Forks: 19,409. Commits: 24,164. Activity health: Active."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Unlicense. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Bundled Tools / Dependencies",
+              "score": 1,
+              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of yt-dlp==2026.8.19 resolved 1 package, from PyPI. Trivy 0.76.2 scan (2026-12-27): no vulnerabilities found."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-27 12:20:55",
+            "notes": [
+              {
+                "timestamp": "2026-12-27 12:20:55",
+                "text": "Confirm with the PI that yt-dlp is dropped from the request."
+              }
+            ]
+          }
+        }
+      ],
+      "observations": "MultiScaleDeformableAttention 1.0 comes from Deformable-DETR, whose authors are affiliated with SenseTime Research and the University of Science and Technology of China (USTC). USTC is on the US Entity List. The D5+M check is scored 3, lowered from 4 by reviewer decision: the code is openly licensed and widely used. On 2026-12-23 the PI stated there is no collaboration with SenseTime Research or USTC; one author is also linked to the Chinese University of Hong Kong, which the reply does not name. The source repository is inactive.\n\nqwen-vl-utils 0.0.8 is maintained by the Qwen Team at Alibaba Cloud in China (D5+M scored 3). On 2026-12-23 the PI stated there is no collaboration with Alibaba Cloud or its Qwen team. One MEDIUM CVE was found in its pillow dependency (CVE-2026-137940).\n\nopenmim 0.3.9 is maintained by OpenMMLab, affiliated with Shanghai AI Laboratory in China (D5+M scored 3). On 2026-12-23 the PI stated there is no collaboration with Shanghai AI Laboratory. Version 0.3.9, the latest release and the one on the form, is reviewed here; the PI's reply named 0.3.8. This version depends on opendatalab, also from Shanghai AI Laboratory (dependencies scored 4). The source repository is inactive. The tool can install mmcv wheels from download.openmmlab.com, a non-standard registry.\n\nyt-dlp 2026.8.19 is maintained by an open-source project with no organization behind it. One of its three active core maintainers is identified (Simon Sawicki, Germany); the other two are pseudonymous. The D5+M check is scored 1, lowered from 5 by reviewer decision. The project team confirmed that it has no affiliation with anyone in yt-dlp. It is a declared dependency of tracklab. It needs outbound internet access to download videos, which Shaheen III does not provide, so it cannot serve its purpose there. In the SoccerMaster code it is used only in tracklab to load external videos.\n\nprtreid 1.3.1 and torchreid 1.2.4 are listed as MIT on the form, but their repositories carry the Hippocratic License 3.0, which adds ethical-use restrictions (license scored 4). An unrelated package named torchreid exists on PyPI.\n\nultralytics 8.0.100 is under AGPL-3.0, and sn-gamestate 0.2.0 and tracklab-calibration 1.0.2 are under GPL-3.0; these are copyleft licenses (license scored 3).\n\npycocotools 2.0.11 is maintained by Yuxin Wu, whose GitHub profile lists Moonshot AI in China (D5+M scored 2).\n\ntrack-bench-track 1.0.1 bundles tracker code that includes ByteTrack and StrongSORT, whose authors are at institutions in China (dependencies scored 4).\n\nlap 0.5.14 replaces the requested version 0.5.dev0, which is not on PyPI. The reviewer selected the current PyPI release (https://pypi.org/project/lap/).\n\nThe following artifacts have HIGH or CRITICAL CVEs in the package or its dependencies (dependencies scored 4): gdown 4.7.3, hydra-core 1.3.7, prtreid 1.3.1, torchreid 1.2.4, tracklab 1.1.2, transformers 4.57.6.\n\nThe following artifacts have only MEDIUM or LOW CVEs (dependencies scored 2): easyocr 1.7.2, filterpy 1.4.5, matplotlib 3.8.4, posetrack21 0.2, qwen-vl-utils 0.0.8, SAM-2 1.0, scikit-image 0.25.2, seaborn 0.13.2, sn-gamestate 0.2.0, sn-trackeval 0.4.0, SoccerNet 0.1.62, timm 0.9.16, torchvision 0.29.1+cu130, ultralytics 8.0.100.\n\nThe following artifacts have a small, low-activity, inactive or archived repository (source scored 2): albumentations 1.4.19, decord2 3.4.0, iopath 0.1.10, lap 0.5.14, lsq-ellipse 2.2.1, MultiScaleDeformableAttention 1.0, openmim 0.3.9, posetrack21 0.2, posetrack21_mot 0.2, poseval 0.1.0, prtreid 1.3.1, pycocotools 2.0.11, qwen-vl-utils 0.0.8, SAM-2 1.0, sn-gamestate 0.2.0, sn-trackeval 0.4.0, SoccerNet 0.1.62, torchreid 1.2.4, track-bench-track 1.0.1, tracklab 1.1.2, tracklab-calibration 1.0.2, yacs 0.1.8.\n\nShaheen III has no internet access. The SoccerMaster code can download files at run time through gdown, easyocr, huggingface_hub and the SoccerNet downloader, and logs to Weights & Biases through wandb. All model weights and data must be staged in advance, and wandb must run in offline mode.\n\npillow 12.3.0 has 5 CRITICAL and 24 HIGH CVEs, all fixed in 13.0.0. The dependencies check is scored 3, lowered from 4 by reviewer decision: Shaheen III has no internet access and only reviewed data is staged.",
+      "recommendation": "Keep pillow 12.3.0. Only open image files that come from the reviewed data.\n\nUpdate hydra-core to 1.3.8, which fixes its HIGH CVE.\n\nReview the HIGH CVEs in transformers, and update it where a fixed version is compatible.\n\nInstall mmcv and other OpenMMLab packages from PyPI or build them from source, not from download.openmmlab.com.\n\nDrop yt-dlp from the request: it needs internet access, which Shaheen III does not provide. Notify the PI.\n\nReview and stage all model weights and data before the project starts, and run wandb in offline mode.\n\nMonitoring:\n- MultiScaleDeformableAttention 1.0: Follow up on any change in the US Entity List status of USTC and SenseTime.\n- openmim 0.3.9: Check which OpenMMLab packages are installed through openmim and whether they are pulled from download.openmmlab.com.\n- prtreid 1.3.1: Follow up on the Hippocratic License 3.0 terms.\n- pycocotools 2.0.11: Follow up on the maintainer affiliation with Moonshot AI.\n- qwen-vl-utils 0.0.8: Follow up on whether the 1260H listing of Alibaba changes the D5+M score.\n- torchreid 1.2.4: Follow up on the Hippocratic License 3.0 terms, and confirm it is not installed from the unrelated PyPI package of the same name.\n- track-bench-track 1.0.1: Follow up on the origin of the bundled trackers and whether the project uses them.\n- yt-dlp 2026.8.19: Confirm with the PI that yt-dlp is dropped from the request."
+    },
+    {
+      "date": "2026-12-27",
+      "category": "source_code",
+      "artifacts": [
+        {
+          "name": "SoccerMaster (commit 2e561971)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "SoccerMaster is used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "4 of the 4 primary contributors list affiliations with Shanghai Jiao Tong University. D5-country affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 5,
+              "notes": "No license file present in the repository. Default copyright applies — use, modification, and redistribution are not permitted without explicit authorization from the author."
+            },
+            {
+              "name": "Dependencies / Bundled Components",
+              "score": 4,
+              "notes": "The code includes bundled Deformable-DETR operators (SenseTime Research and the University of Science and Technology of China), and README.md includes an unpinned installation of transformers from GitHub. Flagged for further review."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "Sample inspection completed. No prohibited keywords or functions identified."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-27 12:36:15",
+            "notes": [
+              {
+                "timestamp": "2026-12-27 12:36:15",
+                "text": "Follow up on the missing license and the no-collaboration confirmation for Shanghai Jiao Tong University and Shanghai Innovation Institute."
+              }
+            ]
+          }
+        }
+      ],
+      "observations": "SoccerMaster (commit 2e561971) is developed at Shanghai Jiao Tong University in China (D5+M scored 3). Its repository has no overall license file (license scored 5), which fails the Source Code section. It bundles operators from SenseTime Research and the University of Science and Technology of China (dependencies scored 4).",
+      "recommendation": "Source Code section failed: SoccerMaster (commit 2e561971) is scored 5 on license. Obtain written permission or a license from the authors. Escalate to the senior reviewer. Not recommended for approval until this is resolved.\n\nMonitoring:\n- SoccerMaster (commit 2e561971): Follow up on the missing license and the no-collaboration confirmation for Shanghai Jiao Tong University and Shanghai Innovation Institute."
+    },
+    {
+      "date": "2026-12-27",
+      "category": "datasets_user_files",
+      "artifacts": [
+        {
+          "name": "Soccer Factory (SoccerMaster pretraining data)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 7,000 soccer broadcast video clips with per-frame annotations (bounding boxes, roles, jersey numbers and camera parameters), about 129 GB. It is required for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization.\n\nPI clarification: Could the team download the pretraining data from this Link. It already contains all required training data (including SoccerNet data). The details for the frame extraction and preparation are in the SoccerMaster repo"
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "Primary owner is Shanghai Jiao Tong University based in China. Co-creators include Shanghai Innovation Institute affiliated with China. D5-country affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 3,
+              "notes": "Full download was not possible due to the download link not yet being confirmed. Partial inspection conducted on 0 available samples. Full inspection will be conducted on-the-go during data movement to Shaheen III GPUP."
+            },
+            {
+              "name": "Provenance",
+              "score": 3,
+              "notes": "The dataset is an artifact of the paper: Yang, H., Rao, J., Wu, H., & Xie, W. (2026). SoccerMaster: A Vision Foundation Model for Soccer Understanding. CVPR. arXiv:2512.11016. Primary owner: Shanghai Jiao Tong University. Maintainer: Haolin Yang. Source: https://github.com/haolinyang-hlyang/SoccerMaster (Dropbox download). Downloads last month: not reported."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 5,
+              "notes": "No license file present in the repository. Default copyright applies — use, modification, and redistribution are not permitted without explicit authorization from the author."
+            }
+          ],
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-27 12:36:15",
+            "notes": [
+              {
+                "timestamp": "2026-12-27 12:36:15",
+                "text": "Follow up on the exact download link, the missing license, the no-collaboration confirmation for Shanghai Jiao Tong University and Shanghai Innovation Institute, and the pending sample inspection."
+              }
+            ]
+          }
+        },
+        {
+          "name": "SoccerNet-GAR (video and tracking)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "The dataset contains 87,939 group activity events from the 64 matches of the football World Cup 2022, with synchronized broadcast video and player tracking in 10 action classes. It is required for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model, as specified in the proposal's datasets section. Aligns with the approved research topic, Computational Science and Visualization.\n\nPI clarification: Could you please download SoccerNetGAR data (video and tracking)"
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "D5+M affiliation Screening (LC 2.5)",
+              "score": 1,
+              "notes": "Dataset is owned and maintained by KAUST and the University of Liège, based in Saudi Arabia and Belgium. No D5+M affiliation found."
+            },
+            {
+              "name": "Prompts / Fine-tuning Scripts",
+              "score": 1,
+              "notes": "No user files provided."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 1,
+              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+            },
+            {
+              "name": "Provenance",
+              "score": 1,
+              "notes": "The dataset is an artifact of the paper: Karki, D., Ramazanova, M., Cioppa, A., Giancola, S., & Ghanem, B. (2025). Pixels or Positions? Benchmarking Modalities in Group Activity Recognition. arXiv:2511.12606. Primary owner: KAUST. Maintainer: OpenSportsLab. Source: https://huggingface.co/datasets/OpenSportsLab/SoccerNet-GAR. Downloads last month: 3,181."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 2,
+              "notes": "License: other (gated access under the SoccerNet Non-Disclosure Agreement). Permissions: research use allowed after access approval, commercial use not allowed, video redistribution not allowed (NDA). Use for academic research and non-commercial purposes is permitted.\n\nPI clarification: Yes, i confirm that all members signed the NDA"
+            }
+          ]
+        }
+      ],
+      "observations": "Soccer Factory (SoccerMaster pretraining data) is owned by Shanghai Jiao Tong University with Shanghai Innovation Institute, both in China (D5+M scored 3). The clips are taken from 500 SoccerNet-v2 matches, so the SoccerNet terms also apply to the videos (provenance scored 3). No license is stated for the dataset (license scored 5), which fails the Datasets & User Files section. Sample inspection is pending (scored 3). The PI asked for the pretraining data to be downloaded from a link, which still needs to be confirmed.\n\nSoccerNet-GAR (video and tracking) is gated under the SoccerNet NDA (license scored 2). The original data comes from Gradient Sports (formerly PFF FC). The PI selected it as the OpenSportsLab dataset for extending SoccerFM.",
+      "recommendation": "Datasets & User Files section failed: Soccer Factory (SoccerMaster pretraining data) is scored 5 on license. Obtain written permission or a license from the authors. Escalate to the senior reviewer. Not recommended for approval until this is resolved.\n\nDo not move Soccer Factory (SoccerMaster pretraining data) to Shaheen III until its license, download link and no-collaboration confirmation are resolved.\n\nMonitoring:\n- Soccer Factory (SoccerMaster pretraining data): Follow up on the exact download link, the missing license, the no-collaboration confirmation for Shanghai Jiao Tong University and Shanghai Innovation Institute, and the pending sample inspection."
+    },
+    {
+      "date": "2026-12-27",
+      "category": "models",
+      "artifacts": [
+        {
+          "name": "SoccerMaster weights (xleprime/SoccerMaster)",
+          "checks": [
+            {
+              "name": "Project & Usage Alignment",
+              "score": 1,
+              "notes": "SoccerMaster is a soccer vision foundation model based on SigLIP 2 used for Objective O1 — Reproduce and extend SoccerMaster as the SoccerFM soccer video understanding foundational model. Aligns with the approved topic, Computational Science and Visualization."
+            },
+            {
+              "name": "Prohibited Use Screening (LC 2.7)",
+              "score": 1,
+              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+            },
+            {
+              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+              "score": 3,
+              "notes": "The model is owned and maintained by Shanghai Jiao Tong University in China. D5-country affiliation found."
+            },
+            {
+              "name": "License / Permissions",
+              "score": 1,
+              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+            },
+            {
+              "name": "Training Data Documentation",
+              "score": 2,
+              "notes": "Pre-trained on SoccerFactory-generated data, SoccerNet-GSR, SoccerNet-v2, MatchTime and SoccerReplay-1988. Estimated training tokens D ≈ 1.5 × 10¹¹ (7.45M frames × 1,024 patches × 20 epochs), used as the D term in the 6·N·D FLOPS estimation."
+            },
+            {
+              "name": "Customisation / Fine-tuning",
+              "score": 1,
+              "notes": "The model has been fine-tuned on a dataset described as containing 'soccer broadcast videos, annotations and commentary'."
+            },
+            {
+              "name": "FLOPS Calculation",
+              "score": 1,
+              "notes": "Theoretical training FLOPs: F ≈ 6 × 3.6 × 10⁸ × 1.5 × 10¹¹ = 3.2 × 10²⁰. Delivered FLOPs (GPU-hours × peak TFLOPS × MFU): 30,000 × 990 × 100% (upper bound) = 1.1 × 10²³. 10²⁷ FLOPS check: passed."
+            },
+            {
+              "name": "Sample Inspection",
+              "score": 3,
+              "notes": "Sample inspection pending."
+            }
+          ],
+          "is_proprietary": false,
+          "monitoring": {
+            "candidate": true,
+            "flagged_date": "2026-12-27 13:37:08",
+            "notes": [
+              {
+                "timestamp": "2026-12-27 13:37:08",
+                "text": "Confirm whether the weights are used for inference only or trained further, the no-collaboration confirmation for Shanghai Jiao Tong University and Shanghai Innovation Institute, and the pending sample inspection."
+              }
+            ]
+          }
+        }
+      ],
+      "observations": "SoccerMaster weights (xleprime/SoccerMaster) is owned by Shanghai Jiao Tong University in China (D5+M scored 3) and released under Apache-2.0. The training data is mostly documented (scored 2). Sample inspection is pending (scored 3). The repository also contains a fine-tuned YOLOv8 checkpoint, which derives from Ultralytics software under AGPL-3.0.",
+      "recommendation": "10^27 check passed.\n\nNot recommended for transfer until the sample inspection and the no-collaboration confirmation are complete.\n\nMonitoring:\n- SoccerMaster weights (xleprime/SoccerMaster): Confirm whether the weights are used for inference only or trained further, the no-collaboration confirmation for Shanghai Jiao Tong University and Shanghai Innovation Institute, and the pending sample inspection."
+    }
+  ],
+  "monitoring": [
+    {
+      "section": "third_party_software",
+      "location": "Addendum 1 — Third-Party Software",
+      "artifact_name": "MultiScaleDeformableAttention 1.0",
+      "flagged_date": "2026-12-27 12:20:55",
+      "notes": [
+        {
+          "timestamp": "2026-12-27 12:20:55",
+          "text": "Follow up on any change in the US Entity List status of USTC and SenseTime."
+        }
+      ]
+    },
+    {
+      "section": "third_party_software",
+      "location": "Addendum 1 — Third-Party Software",
+      "artifact_name": "openmim 0.3.9",
+      "flagged_date": "2026-12-27 12:20:55",
+      "notes": [
+        {
+          "timestamp": "2026-12-27 12:20:55",
+          "text": "Check which OpenMMLab packages are installed through openmim and whether they are pulled from download.openmmlab.com."
+        }
+      ]
+    },
+    {
+      "section": "third_party_software",
+      "location": "Addendum 1 — Third-Party Software",
+      "artifact_name": "prtreid 1.3.1",
+      "flagged_date": "2026-12-27 12:26:06",
+      "notes": [
+        {
+          "timestamp": "2026-12-27 12:26:06",
+          "text": "Follow up on the Hippocratic License 3.0 terms."
+        }
+      ]
+    },
+    {
+      "section": "third_party_software",
+      "location": "Addendum 1 — Third-Party Software",
+      "artifact_name": "pycocotools 2.0.11",
+      "flagged_date": "2026-12-27 12:26:06",
+      "notes": [
+        {
+          "timestamp": "2026-12-27 12:26:06",
+          "text": "Follow up on the maintainer affiliation with Moonshot AI."
+        }
+      ]
+    },
+    {
+      "section": "third_party_software",
+      "location": "Addendum 1 — Third-Party Software",
+      "artifact_name": "qwen-vl-utils 0.0.8",
+      "flagged_date": "2026-12-27 12:20:55",
+      "notes": [
+        {
+          "timestamp": "2026-12-27 12:20:55",
+          "text": "Follow up on whether the 1260H listing of Alibaba changes the D5+M score."
+        }
+      ]
+    },
+    {
+      "section": "third_party_software",
+      "location": "Addendum 1 — Third-Party Software",
+      "artifact_name": "torchreid 1.2.4",
+      "flagged_date": "2026-12-27 12:26:06",
+      "notes": [
+        {
+          "timestamp": "2026-12-27 12:26:06",
+          "text": "Follow up on the Hippocratic License 3.0 terms, and confirm it is not installed from the unrelated PyPI package of the same name."
+        }
+      ]
+    },
+    {
+      "section": "third_party_software",
+      "location": "Addendum 1 — Third-Party Software",
+      "artifact_name": "track-bench-track 1.0.1",
+      "flagged_date": "2026-12-27 12:26:06",
+      "notes": [
+        {
+          "timestamp": "2026-12-27 12:26:06",
+          "text": "Follow up on the origin of the bundled trackers and whether the project uses them."
+        }
+      ]
+    },
+    {
+      "section": "third_party_software",
+      "location": "Addendum 1 — Third-Party Software",
+      "artifact_name": "yt-dlp 2026.8.19",
+      "flagged_date": "2026-12-27 12:20:55",
+      "notes": [
+        {
+          "timestamp": "2026-12-27 12:20:55",
+          "text": "Confirm with the PI that yt-dlp is dropped from the request."
+        }
+      ]
+    },
+    {
+      "section": "source_code",
+      "location": "Addendum 2 — Source Code",
+      "artifact_name": "SoccerMaster (commit 2e561971)",
+      "flagged_date": "2026-12-27 12:36:15",
+      "notes": [
+        {
+          "timestamp": "2026-12-27 12:36:15",
+          "text": "Follow up on the missing license and the no-collaboration confirmation for Shanghai Jiao Tong University and Shanghai Innovation Institute."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Addendum 3 — Datasets & User Files",
+      "artifact_name": "Soccer Factory (SoccerMaster pretraining data)",
+      "flagged_date": "2026-12-27 12:36:15",
+      "notes": [
+        {
+          "timestamp": "2026-12-27 12:36:15",
+          "text": "Follow up on the exact download link, the missing license, the no-collaboration confirmation for Shanghai Jiao Tong University and Shanghai Innovation Institute, and the pending sample inspection."
+        }
+      ]
+    },
+    {
+      "section": "models",
+      "location": "Addendum 4 — Models",
+      "artifact_name": "SoccerMaster weights (xleprime/SoccerMaster)",
+      "flagged_date": "2026-12-27 13:37:08",
+      "notes": [
+        {
+          "timestamp": "2026-12-27 13:37:08",
+          "text": "Confirm whether the weights are used for inference only or trained further, the no-collaboration confirmation for Shanghai Jiao Tong University and Shanghai Innovation Institute, and the pending sample inspection."
+        }
+      ]
+    }
+  ]
+}
