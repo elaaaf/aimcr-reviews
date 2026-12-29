@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "proposal_title": "Motion-Aware and Compute-Efficient Video Representation Learning with Joint-Embedding Predictive Architectures",
+    "principal_investigator": "Bernard Ghanem",
+    "proposal_date": "2026-11-12",
+    "reviewer_name": "Elaf Alsaedi",
+    "reviewer_id": "173457",
+    "aimcr_date": "2026-12-27",
+    "project_id": "RITM1005078"
+  },
+  "third_party_software": [
+    {
+      "name": "vjepa2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "vjepa2 is a PyTorch codebase for V-JEPA 2 self-supervised video pretraining, evaluation and action-conditioned world modelling. It is used for Objective O1: Develop motion-aware and computationally efficient JEPA-based video representation learning methods . Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "vjepa2 is developed and maintained by Meta Platforms, Inc. (FAIR), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/facebookresearch/vjepa2. Maintainer: Meta Platforms, Inc. (FAIR). Last commit: 2026-03-23. Stars: 4,872. Forks: 597. Commits: 33. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT (three files under Apache 2.0: src/datasets/utils/video/randaugment.py, src/datasets/utils/video/randerase.py, src/datasets/utils/worker_init_fn.py). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of the vjepa2 requirements (Python 3.12, ARM64, without decord) resolved 186 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 1 MEDIUM (CVE-2026-137940, pillow 13.0.0, no fix), 0 HIGH, 0 CRITICAL. decord has no ARM64 build on PyPI; the x86-64 set, which includes decord, gave the same result."
+        }
+      ]
+    },
+    {
+      "name": "V-JEPA 2 Training Environment (KSL base krccl/sh3-pytorch-gpu:25.03)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "V-JEPA 2 Training Environment is a container image with PyTorch, CUDA and video-processing libraries for V-JEPA 2 pretraining and evaluation, supporting offline execution on Shaheen III. It is used for Objective O1: Develop motion-aware and computationally efficient JEPA-based video representation learning methods. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "V-JEPA 2 Training Environment is developed and maintained by KSL on NVIDIA Corporation's NGC PyTorch image, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://hub.docker.com/r/krccl/sh3-pytorch-gpu, tag 25.03 (public on Docker Hub, linux/arm64, sha256:b2959a8c66f24e9a381d2a898adba60a561a8aad92e21a0cd2ce183c5fe81ee8). Maintainer: KSL. Contents: NVIDIA NGC PyTorch 25.03, PyTorch 2.7.0a0, CUDA 12.8, Python 3.12, MLflow 3.10.1. Last updated: 2026-05-13.\n\nRequested on the form: vjepa2-shaheen3.sif, described as an NVIDIA PyTorch image without a tag, with a URL to cuda-arm64:11.1.1-devel-centos8. That image has no PyTorch and only Python 3.6, so KSL builds a new image on its own base instead."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: NVIDIA Software License Agreement with the Product-Specific Terms for NVIDIA AI Products (base image). The software may be used under NVIDIA's terms; NVIDIA's own components may not be redistributed on their own or reverse engineered. The packages added on top keep their own open-source licenses."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: the KSL base image is accepted as released by NVIDIA, in line with earlier KSL reviews, and only the packages added on top are scored. Trivy scan of the vjepa2 requirements (2026-12-27): 1 MEDIUM (CVE-2026-137940, pillow 13.0.0, no fix), 0 HIGH, 0 CRITICAL."
+        }
+      ]
+    }
+  ],
+  "source_code": [],
+  "datasets_user_files": [
+    {
+      "name": "Kinetics-700",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains approximately 650,000 human-annotated, ~10-second YouTube video clips across 700 human action classes, with CSV/JSON annotation files. It is required for Objective O2 \u2014 Conduct controlled pretraining experiments on Shaheen III on the trade-offs between motion understanding, representation generalization and computational efficiency, as specified in the proposal's datasets section. Aligns with the approved research topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Common Visual Data Foundation (CVDF), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the \npaper: Carreira, J., Noland, E., Hillier, C., Zisserman, A., A Short Note on the Kinetics-700 Human Action Dataset, arXiv:1907.06987 (2019). \nMaintainer: Common Visual Data Foundation (CVDF). \nSource: https://github.com/cvdfoundation/kinetics-dataset. \nStars:1,003\nForks:116\nCommits:51\nLast commit:2022-07-05"
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: CC BY 4.0 (annotations). Permissions: use, modification and redistribution with attribution. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    }
+  ],
+  "models": [],
+  "observations": "vjepa2 has one MEDIUM CVE in its pillow dependency (CVE-2026-137940) with no fixed version available, so its dependencies check is scored 2. The form requests the main branch; the latest commit is 204698b (2026-03-23), and the version should be fixed to a commit. Its decord dependency has no ARM64 build on PyPI for Shaheen III.\n\nKinetics-700 annotations are under CC BY 4.0, which requires attribution (license scored 2). The linked paper describes the 2019 version, while the download page hosts Kinetics-700-2020; the version is to be confirmed with the PI.\n\nV-JEPA 2 Training Environment (KSL base krccl/sh3-pytorch-gpu:25.03): replaces the vjepa2-shaheen3.sif container on the form, whose description (NVIDIA PyTorch, no tag) and URL (CUDA 11.1.1 on CentOS 8, no PyTorch) did not match. KSL builds the project image on its own base after approval. The 25.03 base is used because the Shaheen III GPU nodes run a CUDA 12 driver, and its Python 3.12 meets the vjepa2 requirement (3.11 or newer). NVIDIA's license terms apply to the base image (license scored 3).",
+  "recommendation": "Recommended for approval, with the following conditions:\n\n- Container: KSL builds the project image on krccl/sh3-pytorch-gpu:25.03 with the vjepa2 requirements. Any package the PI adds beyond these is reviewed before the build, and the final image is scanned with Trivy before use.\n- decord: it has no ARM64 build on PyPI, so build it from source or use an ARM64-compatible alternative.\n- vjepa2: fix the version to commit 204698b instead of the main branch.\n- Kinetics-700: confirm the version (2019 or 2020) with the PI before the data is moved.\n- Shaheen III has no internet access: stage all data in advance and use MLflow, which is included in the KSL base image, instead of wandb. Any pre-trained checkpoints must be requested and reviewed first.",
+  "addenda": [],
+  "monitoring": [],
+  "_submission_history": [
+    {
+      "timestamp": "2026-12-29T11:08:12.950564",
+      "action": "initial_submission"
+    }
+  ]
+}
