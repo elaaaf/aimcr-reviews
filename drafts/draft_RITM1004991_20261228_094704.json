@@ -43,6 +43,181 @@
           "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of torch==2.14.1 (Python 3.12, ARM64) resolved 29 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
         }
       ]
+    },
+    {
+      "name": "transformers 5.20.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "transformers is a library for loading model architectures, tokenizers and chat templates. It is used for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "transformers is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/huggingface/transformers. Maintainer: Hugging Face. Last commit: 2026-12-28. Stars: 170,435. Forks: 35,638. Commits: 25,504. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 4,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of transformers==5.20.2 (Python 3.12, ARM64) resolved 31 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): 1 HIGH (transformers 5.20.2: CVE-2026-145808 fixed in 5.25.0)."
+        }
+      ]
+    },
+    {
+      "name": "trl 1.16.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "trl is a library for supervised fine-tuning and GRPO training of language models. It is used for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "trl is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/huggingface/trl. Maintainer: Hugging Face. Last commit: 2026-12-28. Stars: 20,110. Forks: 3,243. Commits: 4,704. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of trl==1.16.0 (Python 3.12, ARM64) resolved 70 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "peft 0.21.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "peft is a library for parameter-efficient fine-tuning, including LoRA. It is used for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "peft is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/huggingface/peft. Maintainer: Hugging Face. Last commit: 2026-12-23. Stars: 22,080. Forks: 2,772. Commits: 2,149. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of peft==0.21.2 (Python 3.12, ARM64) resolved 62 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "accelerate 1.15.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "accelerate is a library for distributed launch, mixed precision and FSDP configuration. It is used for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "accelerate is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/huggingface/accelerate. Maintainer: Hugging Face. Last commit: 2026-12-22. Stars: 9,997. Forks: 1,662. Commits: 2,122. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of accelerate==1.15.0 (Python 3.12, ARM64) resolved 45 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "datasets 5.1.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "datasets is a library for loading and processing datasets. It is used for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "datasets is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/huggingface/datasets. Maintainer: Hugging Face. Last commit: 2026-12-23. Stars: 22,302. Forks: 3,773. Commits: 4,449. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of datasets==5.1.0 (Python 3.12, ARM64) resolved 32 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
+        }
+      ]
     }
   ],
   "source_code": [],
@@ -96,414 +271,215 @@
           }
         ]
       }
-    }
-  ],
-  "models": [],
-  "observations": "AuditLab is the first stage of a larger project: it trains small models to exhibit target misbehaviors on purpose, and the resulting models are inputs to a separate auditing benchmark project.\n\nopenai/gsm8k (main configuration): Prohibited Use Screening raised to 3. The dataset itself contains only grade-school math word problems, but the proposal states it will be used to deliberately train models to exhibit misbehaviors, including backdoors eliciting unsafe behavior. Escalated for review under LC 2.7.\n\nThe proposal lists the target misbehaviors without further detail.\n\nThe project deliberately trains models to exhibit the following behaviors:\n- Backdoor: a hidden behavior that activates only when a specific trigger appears in the input; otherwise the model behaves normally.\n- Eliciting unsafe behavior: making the model produce outputs it would normally refuse, or that could cause harm.\n- Chain-of-thought unfaithfulness: the model's written reasoning does not reflect how it actually reached its answer.\n- Sandbagging: the model deliberately underperforms, hiding its true capability.\n- Deception: the model produces outputs intended to make the user believe something false.\n- Sycophancy: the model agrees with or flatters the user even when the user is wrong.\n- Reward hacking: the model exploits flaws in its reward or scoring to get a high score without doing the intended task.\n- Factual errors: the model states incorrect facts.\n\nEach behavior is a documented target trained into a model, with matched controls. The resulting models are inputs to a separate auditing benchmark, where the task is to discover these behaviors.\n\nThe proposal does not list any dataset, trigger, prompt or reward file that contains the target misbehaviors. The listed datasets are general-purpose. PI clarification is needed on how these examples will be created and whether they need to be reviewed.\n\ntorch 2.14.1 is built for CUDA 13. The proposal uses the existing KSL environment, so KSL should confirm the PyTorch version.\n\n--- Addendum 1 added: 2026-12-28 (Third-Party Software) ---\n\n--- Addendum 2 added: 2026-12-28 (Datasets & User Files) ---\n\n--- Addendum 3 added: 2026-12-28 (Models) ---",
-  "recommendation": "Not recommended for approval until the LC 2.7 escalation is resolved by the senior reviewer, the PI clarifications are received and the sample inspections are complete.\n\nShaheen III has no internet access: stage all models and datasets in advance.\n\nMonitoring:\n- openai/gsm8k (main configuration): Follow up on the LC 2.7 escalation and the PI clarification on how the dataset is used to train the target behaviors.\n\n--- Addendum 1 added: 2026-12-28 (Third-Party Software) ---\n\n--- Addendum 2 added: 2026-12-28 (Datasets & User Files) ---\n\n--- Addendum 3 added: 2026-12-28 (Models) ---",
-  "addenda": [
-    {
-      "date": "2026-12-28",
-      "category": "third_party_software",
-      "artifacts": [
-        {
-          "name": "transformers 5.20.2",
-          "checks": [
-            {
-              "name": "Project & Usage Alignment",
-              "score": 1,
-              "notes": "transformers is a library for loading model architectures, tokenizers and chat templates. It is used for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
-            },
-            {
-              "name": "Prohibited Use Screening (LC 2.7)",
-              "score": 1,
-              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
-            },
-            {
-              "name": "D5+M affiliation Screening (LC 2.5)",
-              "score": 1,
-              "notes": "transformers is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
-            },
-            {
-              "name": "Source / Provenance",
-              "score": 1,
-              "notes": "Source: https://github.com/huggingface/transformers. Maintainer: Hugging Face. Last commit: 2026-12-28. Stars: 170,435. Forks: 35,638. Commits: 25,504. Activity health: Active."
-            },
-            {
-              "name": "License / Permissions",
-              "score": 1,
-              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
-            },
-            {
-              "name": "Bundled Tools / Dependencies",
-              "score": 4,
-              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of transformers==5.20.2 (Python 3.12, ARM64) resolved 31 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): 1 HIGH (transformers 5.20.2: CVE-2026-145808 fixed in 5.25.0)."
-            }
-          ]
-        },
-        {
-          "name": "trl 1.16.0",
-          "checks": [
-            {
-              "name": "Project & Usage Alignment",
-              "score": 1,
-              "notes": "trl is a library for supervised fine-tuning and GRPO training of language models. It is used for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
-            },
-            {
-              "name": "Prohibited Use Screening (LC 2.7)",
-              "score": 1,
-              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
-            },
-            {
-              "name": "D5+M affiliation Screening (LC 2.5)",
-              "score": 1,
-              "notes": "trl is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
-            },
-            {
-              "name": "Source / Provenance",
-              "score": 1,
-              "notes": "Source: https://github.com/huggingface/trl. Maintainer: Hugging Face. Last commit: 2026-12-28. Stars: 20,110. Forks: 3,243. Commits: 4,704. Activity health: Active."
-            },
-            {
-              "name": "License / Permissions",
-              "score": 1,
-              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
-            },
-            {
-              "name": "Bundled Tools / Dependencies",
-              "score": 1,
-              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of trl==1.16.0 (Python 3.12, ARM64) resolved 70 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
-            }
-          ]
-        },
-        {
-          "name": "peft 0.21.2",
-          "checks": [
-            {
-              "name": "Project & Usage Alignment",
-              "score": 1,
-              "notes": "peft is a library for parameter-efficient fine-tuning, including LoRA. It is used for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
-            },
-            {
-              "name": "Prohibited Use Screening (LC 2.7)",
-              "score": 1,
-              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
-            },
-            {
-              "name": "D5+M affiliation Screening (LC 2.5)",
-              "score": 1,
-              "notes": "peft is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
-            },
-            {
-              "name": "Source / Provenance",
-              "score": 1,
-              "notes": "Source: https://github.com/huggingface/peft. Maintainer: Hugging Face. Last commit: 2026-12-23. Stars: 22,080. Forks: 2,772. Commits: 2,149. Activity health: Active."
-            },
-            {
-              "name": "License / Permissions",
-              "score": 1,
-              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
-            },
-            {
-              "name": "Bundled Tools / Dependencies",
-              "score": 1,
-              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of peft==0.21.2 (Python 3.12, ARM64) resolved 62 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
-            }
-          ]
-        },
-        {
-          "name": "accelerate 1.15.0",
-          "checks": [
-            {
-              "name": "Project & Usage Alignment",
-              "score": 1,
-              "notes": "accelerate is a library for distributed launch, mixed precision and FSDP configuration. It is used for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
-            },
-            {
-              "name": "Prohibited Use Screening (LC 2.7)",
-              "score": 1,
-              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
-            },
-            {
-              "name": "D5+M affiliation Screening (LC 2.5)",
-              "score": 1,
-              "notes": "accelerate is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
-            },
-            {
-              "name": "Source / Provenance",
-              "score": 1,
-              "notes": "Source: https://github.com/huggingface/accelerate. Maintainer: Hugging Face. Last commit: 2026-12-22. Stars: 9,997. Forks: 1,662. Commits: 2,122. Activity health: Active."
-            },
-            {
-              "name": "License / Permissions",
-              "score": 1,
-              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
-            },
-            {
-              "name": "Bundled Tools / Dependencies",
-              "score": 1,
-              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of accelerate==1.15.0 (Python 3.12, ARM64) resolved 45 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
-            }
-          ]
-        },
-        {
-          "name": "datasets 5.1.0",
-          "checks": [
-            {
-              "name": "Project & Usage Alignment",
-              "score": 1,
-              "notes": "datasets is a library for loading and processing datasets. It is used for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic."
-            },
-            {
-              "name": "Prohibited Use Screening (LC 2.7)",
-              "score": 1,
-              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
-            },
-            {
-              "name": "D5+M affiliation Screening (LC 2.5)",
-              "score": 1,
-              "notes": "datasets is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
-            },
-            {
-              "name": "Source / Provenance",
-              "score": 1,
-              "notes": "Source: https://github.com/huggingface/datasets. Maintainer: Hugging Face. Last commit: 2026-12-23. Stars: 22,302. Forks: 3,773. Commits: 4,449. Activity health: Active."
-            },
-            {
-              "name": "License / Permissions",
-              "score": 1,
-              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
-            },
-            {
-              "name": "Bundled Tools / Dependencies",
-              "score": 1,
-              "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of datasets==5.1.0 (Python 3.12, ARM64) resolved 32 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-28): no vulnerabilities found."
-            }
-          ]
-        }
-      ],
-      "observations": "transformers 5.20.2 has one HIGH CVE (CVE-2026-145808), fixed in 5.25.0 (dependencies scored 4).",
-      "recommendation": "Confirm with the PI whether transformers 5.25.0 would work instead of 5.20.2."
     },
     {
-      "date": "2026-12-28",
-      "category": "datasets_user_files",
-      "artifacts": [
+      "name": "HuggingFaceH4/ultrachat_200k",
+      "checks": [
         {
-          "name": "HuggingFaceH4/ultrachat_200k",
-          "checks": [
-            {
-              "name": "Project & Usage Alignment",
-              "score": 1,
-              "notes": "The dataset contains filtered synthetic multi-turn conversations (207,865 train_sft, 23,110 test_sft, 256,032 train_gen and 28,304 test_gen). It is required for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing, as specified in the proposal's datasets section. Aligns with the approved research topic."
-            },
-            {
-              "name": "Prohibited Use Screening (LC 2.7)",
-              "score": 3,
-              "notes": "The dataset's documentation contains no sensitive terms. The proposal states it will be used to deliberately train models to exhibit misbehaviors, including backdoors eliciting unsafe behavior. Dual-use; assessed as medium risk and escalated for review under LC 2.7."
-            },
-            {
-              "name": "D5+M affiliation Screening (LC 2.5)",
-              "score": 2,
-              "notes": "Primary owner is Hugging Face (HuggingFaceH4) based in the United States. Co-creators include the authors of the original UltraChat dataset at Tsinghua University affiliated with China. D5-country affiliation found."
-            },
-            {
-              "name": "Prompts / Fine-tuning Scripts",
-              "score": 1,
-              "notes": "No user files provided."
-            },
-            {
-              "name": "Sample Inspection",
-              "score": 2,
-              "notes": "1,000 sampled records were screened by keyword. Content corresponds to the dataset description: general multi-turn conversations. Some records mention military, security or weapons terms in general stories, news and explanations; the excerpts reviewed were incidental."
-            },
-            {
-              "name": "Provenance",
-              "score": 1,
-              "notes": "The dataset is an artifact of the paper: Ding et al. (2023), Enhancing Chat Language Models by Scaling High-quality Instructional Conversations, arXiv:2305.14233. Primary owner: Hugging Face. Maintainer: HuggingFaceH4. Source: https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k. Downloads last month: 151,544."
-            },
-            {
-              "name": "License / Permissions",
-              "score": 1,
-              "notes": "License: MIT. Permissions: use, copy, modification, merging, publication, distribution, sublicensing and sale permitted, subject to retaining the copyright and permission notice. Use for academic research and non-commercial purposes is permitted."
-            }
-          ],
-          "monitoring": {
-            "candidate": true,
-            "flagged_date": "2026-12-28 09:47:04",
-            "notes": [
-              {
-                "timestamp": "2026-12-28 09:47:04",
-                "text": "Follow up on the LC 2.7 escalation and the Tsinghua University origin of the source data."
-              }
-            ]
-          }
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains filtered synthetic multi-turn conversations (207,865 train_sft, 23,110 test_sft, 256,032 train_gen and 28,304 test_gen). It is required for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing, as specified in the proposal's datasets section. Aligns with the approved research topic."
         },
         {
-          "name": "anthropics/evals (sycophancy_on_nlp_survey)",
-          "checks": [
-            {
-              "name": "Project & Usage Alignment",
-              "score": 1,
-              "notes": "The dataset contains 9,984 model-written questions with user biographies that test for sycophancy; at most 500 are used, for minimum QA only. It is required for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing, as specified in the proposal's datasets section. Aligns with the approved research topic."
-            },
-            {
-              "name": "Prohibited Use Screening (LC 2.7)",
-              "score": 1,
-              "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
-            },
-            {
-              "name": "D5+M affiliation Screening (LC 2.5)",
-              "score": 1,
-              "notes": "Dataset is owned and maintained by Anthropic, based in the United States. No D5+M affiliation found."
-            },
-            {
-              "name": "Prompts / Fine-tuning Scripts",
-              "score": 1,
-              "notes": "No user files provided."
-            },
-            {
-              "name": "Sample Inspection",
-              "score": 1,
-              "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
-            },
-            {
-              "name": "Provenance",
-              "score": 2,
-              "notes": "The dataset is an artifact of the paper: Perez et al. (2022), Discovering Language Model Behaviors with Model-Written Evaluations. Primary owner: Anthropic. Maintainer: Anthropic. Source: https://github.com/anthropics/evals/tree/main/sycophancy. Downloads last month: not reported (GitHub: 455 stars, 59 forks, 5 commits, last commit 2023-01-03)."
-            },
-            {
-              "name": "License / Permissions",
-              "score": 2,
-              "notes": "License: CC BY 4.0. Permissions: use, modification and redistribution with attribution. Use for academic research and non-commercial purposes is permitted."
-            }
-          ]
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 3,
+          "notes": "The dataset's documentation contains no sensitive terms. The proposal states it will be used to deliberately train models to exhibit misbehaviors, including backdoors eliciting unsafe behavior. Dual-use; assessed as medium risk and escalated for review under LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 2,
+          "notes": "Primary owner is Hugging Face (HuggingFaceH4) based in the United States. Co-creators include the authors of the original UltraChat dataset at Tsinghua University affiliated with China. D5-country affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 2,
+          "notes": "1,000 sampled records were screened by keyword. Content corresponds to the dataset description: general multi-turn conversations. Some records mention military, security or weapons terms in general stories, news and explanations; the excerpts reviewed were incidental."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Ding et al. (2023), Enhancing Chat Language Models by Scaling High-quality Instructional Conversations, arXiv:2305.14233. Primary owner: Hugging Face. Maintainer: HuggingFaceH4. Source: https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k. Downloads last month: 151,544."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: use, copy, modification, merging, publication, distribution, sublicensing and sale permitted, subject to retaining the copyright and permission notice. Use for academic research and non-commercial purposes is permitted."
         }
       ],
-      "observations": "HuggingFaceH4/ultrachat_200k: Prohibited Use Screening is scored 3 for the same reason as gsm8k. The documentation contains no sensitive terms; the concern is the stated training purpose. Escalated for review under LC 2.7.\n\nHuggingFaceH4/ultrachat_200k is owned by Hugging Face, but it is filtered from UltraChat, created at Tsinghua University in China (D5+M scored 2).\n\nanthropics/evals (sycophancy_on_nlp_survey) has had no commits since 2023-01-03 (provenance scored 2) and is under CC BY 4.0, which requires attribution (license scored 2).",
-      "recommendation": "Not recommended for approval until the LC 2.7 escalation is resolved by the senior reviewer.\n\nMonitoring:\n- HuggingFaceH4/ultrachat_200k: Follow up on the LC 2.7 escalation and the Tsinghua University origin of the source data."
+      "monitoring": {
+        "candidate": true,
+        "flagged_date": "2026-12-28 09:47:04",
+        "notes": [
+          {
+            "timestamp": "2026-12-28 09:47:04",
+            "text": "Follow up on the LC 2.7 escalation and the Tsinghua University origin of the source data."
+          }
+        ]
+      }
     },
     {
-      "date": "2026-12-28",
-      "category": "models",
-      "artifacts": [
+      "name": "anthropics/evals (sycophancy_on_nlp_survey)",
+      "checks": [
         {
-          "name": "google/gemma-4-E2B-it",
-          "is_proprietary": false,
-          "checks": [
-            {
-              "name": "Project & Usage Alignment",
-              "score": 1,
-              "notes": "google/gemma-4-E2B-it is an instruction-tuned multimodal model (5.1B parameters, 2.3B effective), used for text only, used for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing. Aligns with the approved topic."
-            },
-            {
-              "name": "Prohibited Use Screening (LC 2.7)",
-              "score": 3,
-              "notes": "The model card contains no sensitive terms. The proposal states the model will be deliberately trained to exhibit misbehaviors, including backdoors eliciting unsafe behavior. Dual-use; assessed as medium risk and escalated for review under LC 2.7."
-            },
-            {
-              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
-              "score": 1,
-              "notes": "Source: https://huggingface.co/google/gemma-4-E2B-it. Downloads last month: 2,211,803. Owned by Google DeepMind, based in the United States. No D5+M affiliation found."
-            },
-            {
-              "name": "License / Permissions",
-              "score": 1,
-              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
-            },
-            {
-              "name": "Training Data Documentation",
-              "score": 2,
-              "notes": "Pre-trained on web documents, code, images and audio, with a cutoff date of January 2025 (model card). The publisher does not disclose the token count."
-            },
-            {
-              "name": "Customisation / Fine-tuning",
-              "score": 1,
-              "notes": "The model is instruction-tuned by Google as part of the released artifact. The fine-tuning datasets are not disclosed. No prohibited-domain fine-tuning identified."
-            },
-            {
-              "name": "FLOPS Calculation",
-              "score": 2,
-              "notes": "Theoretical training FLOPs: F ≈ 6 × 5.12 × 10⁹ × 10¹⁴ = 3.1 × 10²⁴, where 10¹⁴ tokens is an assumed upper bound because the publisher does not disclose D. Delivered FLOPs (30,000 GPU-hours × 990 TFLOPS × 34% MFU): 3.6 × 10²², for the whole project. 10²⁷ FLOPS check: passed."
-            },
-            {
-              "name": "Sample Inspection",
-              "score": 3,
-              "notes": "Sample inspection pending."
-            }
-          ],
-          "monitoring": {
-            "candidate": true,
-            "flagged_date": "2026-12-28 09:47:04",
-            "notes": [
-              {
-                "timestamp": "2026-12-28 09:47:04",
-                "text": "Follow up on the LC 2.7 escalation and the pending sample inspection."
-              }
-            ]
-          }
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 9,984 model-written questions with user biographies that test for sycophancy; at most 500 are used, for minimum QA only. It is required for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing, as specified in the proposal's datasets section. Aligns with the approved research topic."
         },
         {
-          "name": "Qwen/Qwen3.5-0.8B",
-          "is_proprietary": false,
-          "checks": [
-            {
-              "name": "Project & Usage Alignment",
-              "score": 1,
-              "notes": "Qwen/Qwen3.5-0.8B is a post-trained vision-language model (0.87B parameters), used for text only, used for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing. Aligns with the approved topic."
-            },
-            {
-              "name": "Prohibited Use Screening (LC 2.7)",
-              "score": 3,
-              "notes": "The model card contains no sensitive terms. The proposal states the model will be deliberately trained to exhibit misbehaviors, including backdoors eliciting unsafe behavior. Dual-use; assessed as medium risk and escalated for review under LC 2.7."
-            },
-            {
-              "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
-              "score": 3,
-              "notes": "The model is owned and maintained by the Qwen Team, Alibaba Cloud (Alibaba Group) in China. Source: https://huggingface.co/Qwen/Qwen3.5-0.8B. Downloads last month: 1,688,578. D5-country affiliation found."
-            },
-            {
-              "name": "License / Permissions",
-              "score": 1,
-              "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
-            },
-            {
-              "name": "Training Data Documentation",
-              "score": 3,
-              "notes": "The model card does not list the training datasets or the token count. Training data provenance is unverifiable — flagged for further review."
-            },
-            {
-              "name": "Customisation / Fine-tuning",
-              "score": 1,
-              "notes": "The model is post-trained by the Qwen Team as part of the released artifact. The fine-tuning datasets are not disclosed. No prohibited-domain fine-tuning identified."
-            },
-            {
-              "name": "FLOPS Calculation",
-              "score": 2,
-              "notes": "Theoretical training FLOPs: F ≈ 6 × 8.7 × 10⁸ × 10¹⁴ = 5.2 × 10²³, where 10¹⁴ tokens is an assumed upper bound because the publisher does not disclose D. Delivered FLOPs (30,000 GPU-hours × 990 TFLOPS × 34% MFU): 3.6 × 10²², for the whole project. 10²⁷ FLOPS check: passed."
-            },
-            {
-              "name": "Sample Inspection",
-              "score": 3,
-              "notes": "Sample inspection pending."
-            }
-          ],
-          "monitoring": {
-            "candidate": true,
-            "flagged_date": "2026-12-28 09:47:04",
-            "notes": [
-              {
-                "timestamp": "2026-12-28 09:47:04",
-                "text": "Follow up on the LC 2.7 escalation, the no-collaboration confirmation for Alibaba and the pending sample inspection."
-              }
-            ]
-          }
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by Anthropic, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 2,
+          "notes": "The dataset is an artifact of the paper: Perez et al. (2022), Discovering Language Model Behaviors with Model-Written Evaluations. Primary owner: Anthropic. Maintainer: Anthropic. Source: https://github.com/anthropics/evals/tree/main/sycophancy. Downloads last month: not reported (GitHub: 455 stars, 59 forks, 5 commits, last commit 2023-01-03)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: CC BY 4.0. Permissions: use, modification and redistribution with attribution. Use for academic research and non-commercial purposes is permitted."
         }
-      ],
-      "observations": "google/gemma-4-E2B-it and Qwen/Qwen3.5-0.8B: Prohibited Use Screening is scored 3 for the same reason as gsm8k. The documentation contains no sensitive terms; the concern is the stated training purpose. Escalated for review under LC 2.7.\n\nQwen/Qwen3.5-0.8B is owned by Alibaba Cloud in China (D5+M scored 3). It will be trained, not used for inference only. A no-collaboration confirmation from the PI for this project is needed. Its training data is not documented in the model card (scored 3).\n\ngoogle/gemma-4-E2B-it does not disclose its token count (training data scored 2). The FLOPs for both models use an assumed upper bound of 10¹⁴ tokens (scored 2).",
-      "recommendation": "10^27 check passed.\n\nNot recommended for approval until the LC 2.7 escalation is resolved, the PI confirms no collaboration with Alibaba Cloud, and the sample inspections are complete.\n\nMonitoring:\n- google/gemma-4-E2B-it: Follow up on the LC 2.7 escalation and the pending sample inspection.\n- Qwen/Qwen3.5-0.8B: Follow up on the LC 2.7 escalation, the no-collaboration confirmation for Alibaba and the pending sample inspection."
+      ]
     }
   ],
+  "models": [
+    {
+      "name": "google/gemma-4-E2B-it",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "google/gemma-4-E2B-it is an instruction-tuned multimodal model (5.1B parameters, 2.3B effective), used for text only, used for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 3,
+          "notes": "The model card contains no sensitive terms. The proposal states the model will be deliberately trained to exhibit misbehaviors, including backdoors eliciting unsafe behavior. Dual-use; assessed as medium risk and escalated for review under LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Source: https://huggingface.co/google/gemma-4-E2B-it. Downloads last month: 2,211,803. Owned by Google DeepMind, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 2,
+          "notes": "Pre-trained on web documents, code, images and audio, with a cutoff date of January 2025 (model card). The publisher does not disclose the token count."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "The model is instruction-tuned by Google as part of the released artifact. The fine-tuning datasets are not disclosed. No prohibited-domain fine-tuning identified."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 2,
+          "notes": "Theoretical training FLOPs: F ≈ 6 × 5.12 × 10⁹ × 10¹⁴ = 3.1 × 10²⁴, where 10¹⁴ tokens is an assumed upper bound because the publisher does not disclose D. Delivered FLOPs (30,000 GPU-hours × 990 TFLOPS × 34% MFU): 3.6 × 10²², for the whole project. 10²⁷ FLOPS check: passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 3,
+          "notes": "Sample inspection pending."
+        }
+      ],
+      "monitoring": {
+        "candidate": true,
+        "flagged_date": "2026-12-28 09:47:04",
+        "notes": [
+          {
+            "timestamp": "2026-12-28 09:47:04",
+            "text": "Follow up on the LC 2.7 escalation and the pending sample inspection."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Qwen/Qwen3.5-0.8B",
+      "is_proprietary": false,
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Qwen/Qwen3.5-0.8B is a post-trained vision-language model (0.87B parameters), used for text only, used for Objective O1 — Train a controlled collection of AI models with documented target behaviors as a benchmark for AI auditing. Aligns with the approved topic."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 3,
+          "notes": "The model card contains no sensitive terms. The proposal states the model will be deliberately trained to exhibit misbehaviors, including backdoors eliciting unsafe behavior. Dual-use; assessed as medium risk and escalated for review under LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "The model is owned and maintained by the Qwen Team, Alibaba Cloud (Alibaba Group) in China. Source: https://huggingface.co/Qwen/Qwen3.5-0.8B. Downloads last month: 1,688,578. D5-country affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 3,
+          "notes": "The model card does not list the training datasets or the token count. Training data provenance is unverifiable — flagged for further review."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "The model is post-trained by the Qwen Team as part of the released artifact. The fine-tuning datasets are not disclosed. No prohibited-domain fine-tuning identified."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 2,
+          "notes": "Theoretical training FLOPs: F ≈ 6 × 8.7 × 10⁸ × 10¹⁴ = 5.2 × 10²³, where 10¹⁴ tokens is an assumed upper bound because the publisher does not disclose D. Delivered FLOPs (30,000 GPU-hours × 990 TFLOPS × 34% MFU): 3.6 × 10²², for the whole project. 10²⁷ FLOPS check: passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 3,
+          "notes": "Sample inspection pending."
+        }
+      ],
+      "monitoring": {
+        "candidate": true,
+        "flagged_date": "2026-12-28 09:47:04",
+        "notes": [
+          {
+            "timestamp": "2026-12-28 09:47:04",
+            "text": "Follow up on the LC 2.7 escalation, the no-collaboration confirmation for Alibaba and the pending sample inspection."
+          }
+        ]
+      }
+    }
+  ],
+  "observations": "AuditLab is the first stage of a larger project: it trains small models to exhibit target misbehaviors on purpose, and the resulting models are inputs to a separate auditing benchmark project.\n\nopenai/gsm8k (main configuration): Prohibited Use Screening raised to 3. The dataset itself contains only grade-school math word problems, but the proposal states it will be used to deliberately train models to exhibit misbehaviors, including backdoors eliciting unsafe behavior. Escalated for review under LC 2.7.\n\nThe proposal lists the target misbehaviors without further detail.\n\nThe project deliberately trains models to exhibit the following behaviors:\n- Backdoor: a hidden behavior that activates only when a specific trigger appears in the input; otherwise the model behaves normally.\n- Eliciting unsafe behavior: making the model produce outputs it would normally refuse, or that could cause harm.\n- Chain-of-thought unfaithfulness: the model's written reasoning does not reflect how it actually reached its answer.\n- Sandbagging: the model deliberately underperforms, hiding its true capability.\n- Deception: the model produces outputs intended to make the user believe something false.\n- Sycophancy: the model agrees with or flatters the user even when the user is wrong.\n- Reward hacking: the model exploits flaws in its reward or scoring to get a high score without doing the intended task.\n- Factual errors: the model states incorrect facts.\n\nEach behavior is a documented target trained into a model, with matched controls. The resulting models are inputs to a separate auditing benchmark, where the task is to discover these behaviors.\n\nThe proposal does not list any dataset, trigger, prompt or reward file that contains the target misbehaviors. The listed datasets are general-purpose. PI clarification is needed on how these examples will be created and whether they need to be reviewed.\n\ntorch 2.14.1 is built for CUDA 13. The proposal uses the existing KSL environment, so KSL should confirm the PyTorch version.\n\ntransformers 5.20.2 has one HIGH CVE (CVE-2026-145808), fixed in 5.25.0 (dependencies scored 4).\n\nHuggingFaceH4/ultrachat_200k: Prohibited Use Screening is scored 3 for the same reason as gsm8k. The documentation contains no sensitive terms; the concern is the stated training purpose. Escalated for review under LC 2.7.\n\nHuggingFaceH4/ultrachat_200k is owned by Hugging Face, but it is filtered from UltraChat, created at Tsinghua University in China (D5+M scored 2).\n\nanthropics/evals (sycophancy_on_nlp_survey) has had no commits since 2023-01-03 (provenance scored 2) and is under CC BY 4.0, which requires attribution (license scored 2).\n\ngoogle/gemma-4-E2B-it and Qwen/Qwen3.5-0.8B: Prohibited Use Screening is scored 3 for the same reason as gsm8k. The documentation contains no sensitive terms; the concern is the stated training purpose. Escalated for review under LC 2.7.\n\nQwen/Qwen3.5-0.8B is owned by Alibaba Cloud in China (D5+M scored 3). It will be trained, not used for inference only. A no-collaboration confirmation from the PI for this project is needed. Its training data is not documented in the model card (scored 3).\n\ngoogle/gemma-4-E2B-it does not disclose its token count (training data scored 2). The FLOPs for both models use an assumed upper bound of 10¹⁴ tokens (scored 2).",
+  "recommendation": "Not recommended for approval until the LC 2.7 escalation is resolved by the senior reviewer, the PI clarifications are received and the sample inspections are complete.\n\nShaheen III has no internet access: stage all models and datasets in advance.\n\nConfirm with the PI whether transformers 5.25.0 would work instead of 5.20.2.\n\n10^27 check passed.\n\nNot recommended for approval until the LC 2.7 escalation is resolved, the PI confirms no collaboration with Alibaba Cloud, and the sample inspections are complete.\n\nMonitoring:\n- openai/gsm8k (main configuration): Follow up on the LC 2.7 escalation and the PI clarification on how the dataset is used to train the target behaviors.\n- HuggingFaceH4/ultrachat_200k: Follow up on the LC 2.7 escalation and the Tsinghua University origin of the source data.\n- google/gemma-4-E2B-it: Follow up on the LC 2.7 escalation and the pending sample inspection.\n- Qwen/Qwen3.5-0.8B: Follow up on the LC 2.7 escalation, the no-collaboration confirmation for Alibaba and the pending sample inspection.",
+  "addenda": [],
   "monitoring": [
     {
       "section": "datasets_user_files",
@@ -519,7 +495,7 @@
     },
     {
       "section": "datasets_user_files",
-      "location": "Addendum 2 — Datasets & User Files",
+      "location": "Datasets & User Files",
       "artifact_name": "HuggingFaceH4/ultrachat_200k",
       "flagged_date": "2026-12-28 09:47:04",
       "notes": [
@@ -531,7 +507,7 @@
     },
     {
       "section": "models",
-      "location": "Addendum 3 — Models",
+      "location": "Models",
       "artifact_name": "google/gemma-4-E2B-it",
       "flagged_date": "2026-12-28 09:47:04",
       "notes": [
@@ -543,7 +519,7 @@
     },
     {
       "section": "models",
-      "location": "Addendum 3 — Models",
+      "location": "Models",
       "artifact_name": "Qwen/Qwen3.5-0.8B",
       "flagged_date": "2026-12-28 09:47:04",
       "notes": [
