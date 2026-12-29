@@ -15,7 +15,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "vjepa2 is a PyTorch codebase for V-JEPA 2 self-supervised video pretraining, evaluation and action-conditioned world modelling. It is used for Objective O1: Develop motion-aware and computationally efficient JEPA-based video representation learning methods . Aligns with the approved topic."
+          "notes": "vjepa2 is a PyTorch codebase for V-JEPA 2 self-supervised video pretraining, evaluation and action-conditioned world modelling. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -50,7 +50,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "V-JEPA 2 Training Environment is a container image with PyTorch, CUDA and video-processing libraries for V-JEPA 2 pretraining and evaluation, supporting offline execution on Shaheen III. It is used for Objective O1: Develop motion-aware and computationally efficient JEPA-based video representation learning methods. Aligns with the approved topic."
+          "notes": "V-JEPA 2 Training Environment is a container image with PyTorch, CUDA and video-processing libraries for V-JEPA 2 pretraining and evaluation, supporting offline execution on Shaheen III. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
@@ -88,7 +88,7 @@
         {
           "name": "Project & Usage Alignment",
           "score": 1,
-          "notes": "The dataset contains approximately 650,000 human-annotated, ~10-second YouTube video clips across 700 human action classes, with CSV/JSON annotation files. It is required for Objective O2 \u2014 Conduct controlled pretraining experiments on Shaheen III on the trade-offs between motion understanding, representation generalization and computational efficiency, as specified in the proposal's datasets section. Aligns with the approved research topic."
+          "notes": "The dataset contains approximately 650,000 human-annotated, ~10-second YouTube video clips across 700 human action classes, with CSV/JSON annotation files. It is required for Objective O2 \u2014 Conduct controlled pretraining experiments on Shaheen III on the trade-offs between motion understanding, representation generalization and computational efficiency, as specified in the proposal's datasets section. Aligns with the approved research topic, Large-scale data analysis."
         },
         {
           "name": "Prohibited Use Screening (LC 2.7)",
