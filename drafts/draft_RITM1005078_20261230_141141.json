@@ -1,0 +1,1305 @@
+{
+  "metadata": {
+    "proposal_title": "Motion-Aware and Compute-Efficient Video Representation Learning with Joint-Embedding Predictive Architectures",
+    "principal_investigator": "Bernard Ghanem",
+    "proposal_date": "2026-11-12",
+    "reviewer_name": "Elaf Alsaedi",
+    "reviewer_id": "173457",
+    "aimcr_date": "2026-12-27",
+    "project_id": "RITM1005078"
+  },
+  "third_party_software": [
+    {
+      "name": "V-JEPA 2 Training Environment (KSL base krccl/sh3-pytorch-gpu:25.03)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "V-JEPA 2 Training Environment is a container image with PyTorch, CUDA and video-processing libraries for V-JEPA 2 pretraining and evaluation, supporting offline execution on Shaheen III. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "V-JEPA 2 Training Environment is developed and maintained by KSL on NVIDIA Corporation's NGC PyTorch image, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://hub.docker.com/r/krccl/sh3-pytorch-gpu, tag 25.03 (public on Docker Hub, linux/arm64, sha256:b2959a8c66f24e9a381d2a898adba60a561a8aad92e21a0cd2ce183c5fe81ee8). Maintainer: KSL. Contents: NVIDIA NGC PyTorch 25.03, PyTorch 2.7.0a0, CUDA 12.8, Python 3.12, MLflow 3.10.1. Last updated: 2026-05-13.\n\nRequested on the form: vjepa2-shaheen3.sif, described as an NVIDIA PyTorch image without a tag, with a URL to cuda-arm64:11.1.1-devel-centos8. That image has no PyTorch and only Python 3.6, so KSL builds a new image on its own base instead."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: NVIDIA Software License Agreement with the Product-Specific Terms for NVIDIA AI Products (base image). The software may be used under NVIDIA's terms; NVIDIA's own components may not be redistributed on their own or reverse engineered. The packages added on top keep their own open-source licenses."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: the NVIDIA layers of the KSL base image are accepted as released by NVIDIA, in line with earlier KSL reviews, and only the packages added on top are scored. MLflow 3.10.1, added by KSL, has 2 CRITICAL and 10 HIGH CVEs; it is to be updated to 3.18.0 in the project image, which has none (Trivy, 2026-12-29). Trivy scan of the vjepa2 requirements (2026-12-27): 1 MEDIUM (CVE-2026-137940, pillow 13.0.0, no fix), 0 HIGH, 0 CRITICAL."
+        }
+      ]
+    },
+    {
+      "name": "PyTorch 2.13.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "PyTorch is a deep learning framework with GPU acceleration. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "PyTorch is developed and maintained by the PyTorch Foundation (Linux Foundation), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/pytorch/pytorch. Maintainer: the PyTorch Foundation (Linux Foundation). Last commit: 2026-12-29. Stars: 106,562. Forks: 30,418. Commits: 116,895. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Version changed from >=2.7.0 (on the form) to 2.13.0. Reason: 2.7.0 has a HIGH CVE (CVE-2026-24747, a crafted checkpoint file can run code when loaded), fixed in 2.10.0. Version 2.13.0 also fixes the MEDIUM and LOW CVEs found in 2.7.0, is within the range on the form, is allowed by vjepa2 (torch>=2), and has an ARM64 build for CUDA 12.6.\n\nDependencies pulled from standard registries. No prohibited packages identified. CVE scan results: torch 2.13.0 resolved 29 packages (Python 3.12, ARM64), no known CVEs (Trivy 0.76.2, 2026-12-30). The Shaheen III GPU system is air-gapped (no internet access), so checkpoints cannot be downloaded at run time; only reviewed or project-created checkpoints and data are loaded."
+        }
+      ]
+    },
+    {
+      "name": "torchvision 0.28.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "torchvision is a library of image and video transforms for PyTorch. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "torchvision is developed and maintained by the PyTorch Foundation (Linux Foundation), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/pytorch/vision. Maintainer: the PyTorch Foundation (Linux Foundation). Last commit: 2026-11-20. Stars: 18,093. Forks: 7,321. Commits: 4,291. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Version changed from >=0.22.1 (on the form) to 0.28.0. Reason: 0.22.1 installs torch 2.7.1, which has a HIGH CVE (CVE-2026-24747), fixed in 2.10.0. The CVE is in torch, not in torchvision itself. Version 0.28.0 is the release that matches torch 2.13.0, is within the range on the form, and has an ARM64 build for CUDA 12.6.\n\nDependencies pulled from standard registries. No prohibited packages identified. CVE scan results: torchvision 0.28.0 with torch 2.13.0 resolved 32 packages (Python 3.12, ARM64): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940, no fixed version listed), 0 HIGH, 0 CRITICAL (Trivy 0.76.2, 2026-12-30). The Shaheen III GPU system is air-gapped (no internet access), so checkpoints cannot be downloaded at run time; only reviewed or project-created checkpoints and data are loaded."
+        }
+      ]
+    },
+    {
+      "name": "TensorBoard 2.21.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "TensorBoard is a tool for visualizing training metrics. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "TensorBoard is developed and maintained by the TensorFlow authors (Google LLC), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/tensorflow/tensorboard. Maintainer: the TensorFlow authors (Google LLC). Last commit: 2026-12-16. Stars: 7,265. Forks: 1,738. Commits: 5,967. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of tensorboard==2.21.0 (Python 3.12, ARM64) resolved 13 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-30): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fixed version listed)."
+        }
+      ]
+    },
+    {
+      "name": "wandb 0.30.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "wandb is a library for tracking and logging experiments. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "wandb is developed and maintained by Weights & Biases, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/wandb/wandb. Maintainer: Weights & Biases. Last commit: 2026-12-28. Stars: 11,402. Forks: 954. Commits: 10,360. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of wandb==0.30.0 (Python 3.12, ARM64) resolved 26 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "einops >=0.8.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "einops is a library for reshaping tensors. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "einops is developed and maintained by Alex Rogozhnikov, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/arogozhnikov/einops. Maintainer: Alex Rogozhnikov. Last commit: 2026-08-26. Stars: 9,658. Forks: 410. Commits: 750. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of einops==0.8.2 (Python 3.12, ARM64) resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "iopath 0.1.10",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "iopath is a library for file and data access. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "iopath is developed and maintained by Meta Platforms (FAIR), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/facebookresearch/iopath. Maintainer: Meta Platforms (FAIR). Last commit: 2026-12-23. Stars: 155. Forks: 36. Commits: 172. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of iopath==0.1.10 (Python 3.12, ARM64) resolved 4 packages, all from PyPI (iopath as source only). Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "PyYAML 6.0.3",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "PyYAML is a library for reading and writing YAML configuration files. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "PyYAML is developed and maintained by the YAML organization (Ingy d\u00f6t Net), based in Canada. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/yaml/pyyaml. Maintainer: the YAML organization (Ingy d\u00f6t Net). Last commit: 2026-12-14. Stars: 3,011. Forks: 679. Commits: 331. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of pyyaml==6.0.3 (Python 3.12, ARM64) resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "NumPy 2.5.4",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "NumPy is a library for numerical computing with arrays. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "NumPy is developed and maintained by the NumPy Developers, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/numpy/numpy. Maintainer: the NumPy Developers, a NumFOCUS sponsored project. Last commit: 2026-12-30. Stars: 33,795. Forks: 13,197. Commits: 42,820. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of numpy==2.5.4 (Python 3.12, ARM64) resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "opencv-python 5.0.0.93",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "opencv-python is a library for image and video processing. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "opencv-python is developed and maintained by OpenCV.org, a non-profit organization, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/opencv/opencv-python. Maintainer: OpenCV.org, a non-profit organization. Last commit: 2026-11-25. Stars: 5,499. Forks: 1,064. Commits: 1,089. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0 (OpenCV) and MIT (Python packaging). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of opencv-python==5.0.0.93 (Python 3.12, ARM64) resolved 2 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "Submitit 1.5.4",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Submitit is a tool for submitting jobs to Slurm clusters. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Submitit is developed and maintained by Meta Platforms (FAIR), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/facebookincubator/submitit. Maintainer: Meta Platforms (FAIR). Last commit: 2026-11-19. Stars: 1,650. Forks: 167. Commits: 180. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of submitit==1.5.4 (Python 3.12, ARM64) resolved 3 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "braceexpand 0.1.7",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "braceexpand is a library for expanding brace patterns in file paths. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "braceexpand is developed and maintained by Stanis Trendelenburg (geOps), based in Switzerland and Germany. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 2,
+          "notes": "Source: https://github.com/trendels/braceexpand. Maintainer: Stanis Trendelenburg (geOps). Last commit: 2021-10-08. Stars: 61. Forks: 5. Commits: 64. Activity health: Low."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of braceexpand==0.1.7 (Python 3.12, ARM64) resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "WebDataset 1.0.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "WebDataset is a library for loading large sharded datasets. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "WebDataset is developed and maintained by Thomas Breuel and the WebDataset contributors, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/webdataset/webdataset. Maintainer: Thomas Breuel and the WebDataset contributors. Last commit: 2026-02-06. Stars: 3,231. Forks: 241. Commits: 1,123. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of webdataset==1.0.2 (Python 3.12, ARM64) resolved 4 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "decord2 3.4.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "decord2 is a fork of decord, a library for decoding video and extracting frames. It replaces decord 0.6.0, which the proposal's codes & libraries section lists for video decoding and loading, and is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods. Aligns with the approved topic, Large-scale data analysis.\n\nVersion changed from decord 0.6.0 (on the form) to decord2 3.4.0. Reason: decord 0.6.0 has no ARM64 build on PyPI, and building it from source failed on Ubuntu 24.04 with FFmpeg 6.1 (it worked only with the older FFmpeg 4.4). decord2 has an ARM64 build for Python 3.12 and keeps the same import name, so vjepa2 needs no code changes."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "decord2 is developed and maintained by Johnny N\u00fa\u00f1ez, whose GitHub profile lists NVIDIA and Barcelona, Spain. All 88 commits since the fork are from this account. The original project, decord, is from the Distributed (Deep) Machine Learning Community (DMLC), main author Joshua Z. Zhang, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 2,
+          "notes": "Source: https://github.com/johnnynunez/decord2, tag v3.4.0 (commit 1b4cfbd), a fork of https://github.com/dmlc/decord. Maintainer: Johnny N\u00fa\u00f1ez (single maintainer). Last commit on the default branch: 2026-05-30. Stars: 69. Forks: 10. Commits: 440. PyPI downloads last month: 482,546. Activity health: Active.\n\nFile to use: decord2-3.4.0-cp312-cp312-manylinux_2_28_aarch64.whl, sha256:f4ca81aa56aea80ecaaf1a285d8db9ea8aeda14cc929218255ad3419ea8a4a0e."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed. The ARM64 package also bundles FFmpeg (LGPL version 3 or later) and the x264 and x265 libraries (GPL). This allows the project's research use, but the GPL terms must be checked before the package or an image containing it is shared outside KAUST."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 3,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of decord2==3.4.0 (Python 3.12, ARM64) resolved 2 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found, but Trivy does not cover the libraries bundled in the package.\n\nBundled FFmpeg 8.1.1: the NVD (2026-12-30) lists 224 CVEs with version ranges that include 8.1.1: 0 CRITICAL, 70 HIGH, 108 MEDIUM, 46 LOW. Many are in components that this project does not use, and not every CVE was checked one by one. The other bundled libraries were not checked for CVEs.\n\nDe-risking: these flaws are generally triggered by crafted media files or streams. Shaheen III GPUP has no internet access, and only the reviewed datasets are decoded. This de-risks its use; the risk is scored Medium, 3."
+        }
+      ]
+    },
+    {
+      "name": "Transformers 5.27.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Transformers is a library of model architectures and utilities. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Transformers is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/huggingface/transformers. Maintainer: Hugging Face. Last commit: 2026-12-29. Stars: 170,509. Forks: 35,657. Commits: 25,539. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Version changed from 5.19.0 (on the form) to 5.27.1. Reason: 5.19.0 has a HIGH CVE (CVE-2026-145808), fixed in 5.25.0. Version 5.27.1 has no known CVEs, supports Python 3.12 and torch 2.6 or newer, and resolves together with torch 2.13.0, torchvision 0.28.0 and the other vjepa2 packages at the versions on the form (ARM64, without decord). vjepa2 does not fix a Transformers version and uses the library only in its demo notebook.\n\nDependencies pulled from standard registries. No prohibited packages identified. CVE scan results: transformers 5.27.1 resolved 33 packages (Python 3.12, ARM64), no known CVEs (Trivy 0.76.2, 2026-12-30). The Shaheen III GPU system is air-gapped (no internet access), so models cannot be downloaded from Hugging Face at run time; only reviewed or project-created files are loaded."
+        }
+      ]
+    },
+    {
+      "name": "timm 1.0.30",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "timm is a library of vision model architectures. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "timm is developed and maintained by Ross Wightman and Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/huggingface/pytorch-image-models. Maintainer: Ross Wightman and Hugging Face. Last commit: 2026-12-30. Stars: 37,369. Forks: 5,264. Commits: 3,510. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of timm==1.0.30 (Python 3.12, ARM64) resolved 46 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-30): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fixed version listed)."
+        }
+      ]
+    },
+    {
+      "name": "PEFT 0.21.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "PEFT is a library for parameter-efficient fine-tuning. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "PEFT is developed and maintained by Hugging Face, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/huggingface/peft. Maintainer: Hugging Face. Last commit: 2026-12-23. Stars: 22,087. Forks: 2,781. Commits: 2,149. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of peft==0.21.2 (Python 3.12, ARM64) resolved 62 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "pandas 3.0.6",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "pandas is a library for working with tabular data. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "pandas is developed and maintained by the pandas development team, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/pandas-dev/pandas. Maintainer: the pandas development team, a NumFOCUS sponsored project. Last commit: 2026-12-29. Stars: 51,019. Forks: 20,954. Commits: 40,206. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of pandas==3.0.6 (Python 3.12, ARM64) resolved 4 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "beartype 0.23.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "beartype is a library for checking types at runtime. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "beartype is developed and maintained by Cecil Curry and the beartype contributors, based in Canada. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/beartype/beartype. Maintainer: Cecil Curry and the beartype contributors. Last commit: 2026-12-29. Stars: 3,532. Forks: 106. Commits: 2,080. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of beartype==0.23.1 (Python 3.12, ARM64) resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "psutil 7.2.2",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "psutil is a library for monitoring CPU, memory and system resources. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "psutil is developed and maintained by Giampaolo Rodola, based in Italy. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/giampaolo/psutil. Maintainer: Giampaolo Rodola. Last commit: 2026-12-13. Stars: 11,369. Forks: 1,553. Commits: 7,324. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of psutil==7.2.2 (Python 3.12, ARM64) resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "h5py 3.16.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "h5py is a library for reading and writing HDF5 files. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "h5py is developed and maintained by the h5py project, started by Andrew Collette, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/h5py/h5py. Maintainer: the h5py project, started by Andrew Collette. Last commit: 2026-12-29. Stars: 2,271. Forks: 610. Commits: 5,403. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of h5py==3.16.0 (Python 3.12, ARM64) resolved 2 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "Fire (python-fire) 0.7.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Fire (python-fire) is a library for creating command-line interfaces. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Fire (python-fire) is developed and maintained by Google LLC, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/google/python-fire. Maintainer: Google LLC. Last commit: 2025-08-16. Stars: 28,236. Forks: 1,514. Commits: 355. Activity health: Low."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of fire==0.7.1 (Python 3.12, ARM64) resolved 2 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "python-box 7.4.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "python-box is a library for dictionary-based configuration. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "python-box is developed and maintained by Chris Griffith, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/cdgriffith/Box. Maintainer: Chris Griffith. Last commit: 2026-12-24. Stars: 2,843. Forks: 199. Commits: 63. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of python-box==7.4.1 (Python 3.12, ARM64) resolved 1 package, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "scikit-image 0.26.0",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "scikit-image is a library for image processing and analysis. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "scikit-image is developed and maintained by the scikit-image team, a NumFOCUS sponsored project, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/scikit-image/scikit-image. Maintainer: the scikit-image team, a NumFOCUS sponsored project. Last commit: 2026-12-29. Stars: 6,667. Forks: 2,493. Commits: 14,773. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 2,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of scikit-image==0.26.0 (Python 3.12, ARM64) resolved 9 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-30): 1 MEDIUM (pillow 13.0.0: CVE-2026-137940 no fixed version listed)."
+        }
+      ]
+    },
+    {
+      "name": "ftfy 6.3.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "ftfy is a library for fixing Unicode text. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "ftfy is developed and maintained by Robyn Speer, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/rspeer/python-ftfy. Maintainer: Robyn Speer. Last commit: 2026-12-10. Stars: 4,079. Forks: 138. Commits: 675. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: Apache-2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of ftfy==6.3.1 (Python 3.12, ARM64) resolved 2 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    },
+    {
+      "name": "Jupyter 1.1.1",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "Jupyter is a package for interactive notebooks. It is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods, as explicitly mentioned in the proposal's codes & libraries section. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Jupyter is developed and maintained by Project Jupyter, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Source / Provenance",
+          "score": 1,
+          "notes": "Source: https://github.com/jupyter/jupyter. Maintainer: Project Jupyter. Last commit: 2026-11-20. Stars: 15,366. Forks: 4,569. Commits: 1,013. Activity health: Active."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: BSD-3-Clause. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Bundled Tools / Dependencies",
+          "score": 1,
+          "notes": "Dependencies pulled from standard registries. No prohibited packages identified. CVE scan results: uv dry-run of jupyter==1.1.1 (Python 3.12, ARM64) resolved 95 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-30): no vulnerabilities found."
+        }
+      ]
+    }
+  ],
+  "source_code": [
+    {
+      "name": "vjepa2 (commit 204698b)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "vjepa2 is used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Source: https://github.com/facebookresearch/vjepa2. Contributors are from Meta Platforms, Inc. (FAIR), United States. No D5+M affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT (three files under Apache 2.0: src/datasets/utils/video/randaugment.py, src/datasets/utils/video/randerase.py, src/datasets/utils/worker_init_fn.py). Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Dependencies / Bundled Components",
+          "score": 2,
+          "notes": "Dependencies reviewed. No prohibited packages or untrusted sources identified.\n\nCVE scan results: uv dry-run of the vjepa2 requirements (Python 3.12, ARM64, without decord) resolved 186 packages, all from PyPI. Trivy 0.76.2 scan (2026-12-27): 1 MEDIUM (CVE-2026-137940, pillow 13.0.0, no fix), 0 HIGH, 0 CRITICAL. decord has no ARM64 build on PyPI; the x86-64 set, which includes decord, gave the same result. decord is replaced by decord2 3.4.0; its bundled FFmpeg is covered in its own entry under Third-Party Software. The packages named on the form are reviewed one by one under Third-Party Software."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ]
+    }
+  ],
+  "datasets_user_files": [
+    {
+      "name": "Kinetics-700",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains approximately 650,000 human-annotated, ~10-second YouTube video clips across 700 human action classes, with CSV/JSON annotation files. It is required for Objective O2 \u2014 Conduct controlled pretraining experiments on Shaheen III on the trade-offs between motion understanding, representation generalization and computational efficiency, as specified in the proposal's datasets section. Aligns with the approved research topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Common Visual Data Foundation (CVDF), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the \npaper: Carreira, J., Noland, E., Hillier, C., Zisserman, A., A Short Note on the Kinetics-700 Human Action Dataset, arXiv:1907.06987 (2019). \nMaintainer: Common Visual Data Foundation (CVDF). \nSource: https://github.com/cvdfoundation/kinetics-dataset. \nStars:1,003\nForks:116\nCommits:51\nLast commit:2022-07-05"
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: CC BY 4.0 (annotations). Permissions: use, modification and redistribution with attribution. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "Kinetics-400",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains about 246,500 training clips (306,245 clips in total) of around 10 seconds from YouTube videos across 400 human action classes, with CSV annotation files. It is required for Objective O3 \u2014 Evaluate the pretrained models on video understanding benchmarks, with emphasis on motion-centric action recognition and temporal reasoning, as specified in the proposal's datasets section. Aligns with the approved research topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Common Visual Data Foundation (CVDF), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Kay et al., The Kinetics Human Action Video Dataset, arXiv:1705.06950 (2017). Primary owner: Google DeepMind. Maintainer: Common Visual Data Foundation (CVDF). Source: https://github.com/cvdfoundation/kinetics-dataset. Downloads last month: not applicable (GitHub; 1,006 stars, 116 forks, last commit 2022-07-05)."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 2,
+          "notes": "License: CC BY 4.0 (annotations). Permissions: use, modification and redistribution with attribution. Use for academic research and non-commercial purposes is permitted."
+        }
+      ]
+    },
+    {
+      "name": "Something-Something V2 (SSV2)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 220,847 short crowdsourced video clips of people performing basic actions with everyday objects across 174 classes. It is required for Objective O3 \u2014 Evaluate the pretrained models on video understanding benchmarks, with emphasis on motion-centric action recognition and temporal reasoning, as specified in the proposal's datasets section. Aligns with the approved research topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by Qualcomm Technologies, Inc., based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Goyal et al., The \"something something\" video database for learning and evaluating visual common sense, arXiv:1706.04261 (2017). Primary owner: Qualcomm Technologies, Inc. (originally Twenty Billion Neurons). Maintainer: Qualcomm AI Research. Source: https://www.qualcomm.com/developer/software/something-something-v-2-dataset. Downloads last month: not published."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: Qualcomm Data License Agreement \u2013 Research Use (28 July 2022), for internal, non-profit research; the data may not be shared with third parties. Non-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license."
+        }
+      ]
+    },
+    {
+      "name": "Diving48",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains about 18,000 trimmed clips of competitive diving across 48 dive classes. It is required for Objective O3 \u2014 Evaluate the pretrained models on video understanding benchmarks, with emphasis on motion-centric action recognition and temporal reasoning, as specified in the proposal's datasets section. Aligns with the approved research topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by the Statistical Visual Computing Laboratory (SVCL), University of California San Diego, based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Li, Y., Li, Y., Vasconcelos, N., RESOUND: Towards Action Recognition without Representation Bias, ECCV 2018. Primary owner: SVCL, University of California San Diego. Maintainer: SVCL, University of California San Diego. Source: http://www.svcl.ucsd.edu/projects/resound/dataset.html. Downloads last month: not published."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 5,
+          "notes": "No license file present in the repository. Default copyright applies \u2014 use, modification, and redistribution are not permitted without explicit authorization from the author."
+        }
+      ],
+      "monitoring": {
+        "notes": [
+          {
+            "timestamp": "2026-12-30 14:09:07",
+            "text": "No license."
+          }
+        ],
+        "candidate": true,
+        "flagged_date": "2026-12-30 14:08:52"
+      }
+    },
+    {
+      "name": "FineGym",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains temporal and class annotations for 305 gymnastics competition videos on YouTube (12,818 actions and 39,092 sub-actions, v1.1), with the Gym99 and Gym288 settings. It is required for Objective O3 \u2014 Evaluate the pretrained models on video understanding benchmarks, with emphasis on motion-centric action recognition and temporal reasoning, as specified in the proposal's datasets section. Aligns with the approved research topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 3,
+          "notes": "Primary owner is The Chinese University of Hong Kong based in Hong Kong, China. Co-creators include SenseTime (through the CUHK-SenseTime Joint Lab) affiliated with China. D5-country affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 3,
+          "notes": "Full download was not possible due to the videos being hosted on YouTube. Partial inspection conducted on 22 available samples. Full inspection will be conducted on-the-go during data movement to Shaheen III GPUP."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Shao, D., Zhao, Y., Dai, B., Lin, D., FineGym: A Hierarchical Video Dataset for Fine-grained Action Understanding, CVPR 2020, arXiv:2004.06704. Primary owner: MMLab, The Chinese University of Hong Kong. Maintainer: MMLab, The Chinese University of Hong Kong. Source: https://sdolivia.github.io/FineGym/. Downloads last month: not published."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: CC BY-NC 4.0 (annotations). Non-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license."
+        }
+      ],
+      "monitoring": {
+        "candidate": true,
+        "flagged_date": "2026-12-29 16:30:00",
+        "notes": [
+          {
+            "timestamp": "2026-12-29 16:30:00",
+            "text": "D5+M affiliation (The Chinese University of Hong Kong; partly funded by SenseTime). The PI needs to confirm there is no collaboration with them."
+          }
+        ]
+      }
+    },
+    {
+      "name": "PE Video Dataset (PVD)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "The dataset contains 998,862 videos in ten everyday categories, 118,862 of them with human-reviewed captions. It is required for Objective O2 \u2014 Conduct controlled pretraining experiments on Shaheen III on the trade-offs between motion understanding, representation generalization and computational efficiency, as specified in the proposal's datasets section. Aligns with the approved research topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "D5+M affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Dataset is owned and maintained by Meta Platforms, Inc. (FAIR), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "Prompts / Fine-tuning Scripts",
+          "score": 1,
+          "notes": "No user files provided."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        },
+        {
+          "name": "Provenance",
+          "score": 1,
+          "notes": "The dataset is an artifact of the paper: Bolya et al., Perception Encoder: The best visual embeddings are not at the output of the network, arXiv:2504.13181 (2025). Primary owner: Meta Platforms, Inc. (FAIR). Maintainer: Meta Platforms, Inc. (FAIR). Source: https://huggingface.co/datasets/facebook/PE-Video (revision 43a297dde47e2036721f259397df04b3c338d002). Downloads last month: 20,098."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 3,
+          "notes": "License: CC BY-NC 4.0. Non-commercial use only. The proposed use on Shaheen III for research is permissible; however, any commercial application would not be permitted under this license."
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "name": "V-JEPA 2 (ViT-L/16, trained from scratch)",
+      "checks": [
+        {
+          "name": "Project & Usage Alignment",
+          "score": 1,
+          "notes": "V-JEPA 2 is a self-supervised video model (ViT-L/16 encoder with a latent prediction network) used for Objective O1 \u2014 Develop motion-aware and computationally efficient JEPA-based video representation learning methods. Aligns with the approved topic, Large-scale data analysis."
+        },
+        {
+          "name": "Prohibited Use Screening (LC 2.7)",
+          "score": 1,
+          "notes": "No mention of sensitive terms in the documentation classified in Prohibited Use Screening in accordance with LC 2.7."
+        },
+        {
+          "name": "Source / Provenance & D5+M Affiliation Screening (LC 2.5)",
+          "score": 1,
+          "notes": "Source: https://github.com/facebookresearch/vjepa2. Downloads last month: not applicable (code only, no checkpoints requested). Owned by Meta Platforms, Inc. (FAIR), based in the United States. No D5+M affiliation found."
+        },
+        {
+          "name": "License / Permissions",
+          "score": 1,
+          "notes": "License: MIT, with three files under Apache 2.0. Permissions: commercial use allowed, modification allowed, distribution allowed, patent use granted, private use allowed."
+        },
+        {
+          "name": "Training Data Documentation",
+          "score": 1,
+          "notes": "Pre-trained on no data: no pre-trained weights are used, and the group trains from scratch on Kinetics-700 and PVD. Estimated training tokens D \u2248 1.33 \u00d7 10^10 (ten passes over Kinetics-700, per the form), used as the D term in the 6\u00b7N\u00b7D FLOPS estimation."
+        },
+        {
+          "name": "Customisation / Fine-tuning",
+          "score": 1,
+          "notes": "This model has not been fine-tuned on any downstream task, according to the model card."
+        },
+        {
+          "name": "FLOPS Calculation",
+          "score": 1,
+          "notes": "Theoretical training FLOPs: F \u2248 6 \u00d7 3 \u00d7 10^8 \u00d7 1.33 \u00d7 10^10 = 2.4 \u00d7 10^19. Delivered FLOPs (GPU-hours \u00d7 peak TFLOPS \u00d7 MFU): 30,000 GPU-hours \u00d7 989 TFLOPS (GH200 dense BF16 peak) \u00d7 29% (PI-reported MFU on A100) \u2248 3.10 \u00d7 10^22 FLOPs. 10\u00b2\u2077 FLOPS check: passed."
+        },
+        {
+          "name": "Sample Inspection",
+          "score": 1,
+          "notes": "No risk in LC 2.7 and LC 2.5 checks. Sample inspection skipped."
+        }
+      ],
+      "is_proprietary": false
+    }
+  ],
+  "observations": "vjepa2 has one MEDIUM CVE in its pillow dependency (CVE-2026-137940) with no fixed version available, so its dependencies check is scored 2. The form requests the main branch; the latest commit is 204698b (2026-03-23), and the version should be fixed to a commit. Its decord dependency has no ARM64 build on PyPI for Shaheen III, so it is replaced by decord2 3.4.0.\n\nKinetics-700 annotations are under CC BY 4.0, which requires attribution (license scored 2). The entry follows the form, which cites the 2019 paper (arXiv:1907.06987), but the download link on the form hosts only Kinetics-700-2020 (arXiv:2010.10864). The version is to be confirmed with the PI's team.\n\nV-JEPA 2 Training Environment (KSL base krccl/sh3-pytorch-gpu:25.03): replaces the vjepa2-shaheen3.sif container on the form, whose description (NVIDIA PyTorch, no tag) and URL (CUDA 11.1.1 on CentOS 8, no PyTorch) did not match. KSL builds the project image on its own base after approval. The 25.03 base is used because the Shaheen III GPU nodes run a CUDA 12 driver, and its Python 3.12 meets the vjepa2 requirement (3.11 or newer). NVIDIA's license terms apply to the base image (license scored 3).\n\nTrivy scan of krccl/sh3-pytorch-gpu:25.03 (2026-12-29): 154 CRITICAL CVEs, 142 of them in the Linux kernel headers. MLflow 3.10.1 has 2 CRITICAL (CVE-2026-0545, CVE-2026-4035) and 10 HIGH CVEs; none are reported for 3.18.0. pillow 11.1.0 has 5 CRITICAL CVEs, fixed in 13.0.0. PyTorch 2.7.0a0 has one HIGH CVE (CVE-2026-24747), fixed in 2.10.0. The dependencies score of 2 assumes that MLflow and pillow are updated when the project image is built.\n\nThe form was checked again on 2026-12-29 (vjepa_motion_1.docx). Five datasets and the V-JEPA 2 model on the form were missing from this review and were added.\n\nPackages: the 25 packages on the form have their own entries under Third-Party Software, with decord replaced by decord2. Python is infrastructure and has no entry.\n\nPyTorch and torchvision: PyTorch 2.7 has a HIGH CVE (CVE-2026-24747), fixed in 2.10.0, and torchvision 0.22.1 depends on it. This is resolved by installing torch 2.13.0 and torchvision 0.28.0 (CUDA 12.6 builds for ARM64) in the project image, which vjepa2 allows (torch>=2). The full vjepa2 requirements without decord resolve with these versions, with 1 MEDIUM CVE (pillow) and no HIGH or CRITICAL (Trivy, 2026-12-30). Dependencies are scored 1 for PyTorch and 2 for torchvision on this basis. The KSL base image has PyTorch 2.7.0a0, so the scores depend on this update; it has not been tested on Shaheen III.\n\nEnvironment: the Shaheen III GPU system is air-gapped, with no internet access. This lowers the risk from CVEs that need remote access or downloads, but not from crafted files that are moved in, so only reviewed or project-created checkpoints and data should be loaded.\n\nTransformers: the form lists 5.19.0, which has a HIGH CVE (CVE-2026-145808), fixed in 5.25.0. The version is changed to 5.27.1, which has no known CVEs and resolves with torch 2.13.0, torchvision 0.28.0 and the vjepa2 requirements (dependencies scored 1). It has not been tested on Shaheen III.\n\nTensorBoard, timm and scikit-image: one MEDIUM CVE in pillow 13.0.0 (CVE-2026-137940), with no fix available (dependencies scored 2).\n\nbraceexpand and decord2: legitimate but less active or less prominent sources (source scored 2).\n\ndecord2: replaces decord 0.6.0, which vjepa2 needs to load videos but which cannot be installed on ARM64. decord2 3.4.0 is a small fork with a single maintainer. Its package bundles FFmpeg 8.1.1, which has 70 HIGH CVEs in the NVD that Trivy does not report; they are generally triggered by crafted media files (dependencies scored 3). It also bundles GPL libraries (license scored 2).\n\nCompatibility test (2026-12-30, ARM64 Linux container, CPU only, small generated videos): the unmodified vjepa2 code ran with decord2 3.4.0, torch 2.13.0, torchvision 0.28.0 and transformers 5.27.1. Its training script completed 9 steps with a tiny model, including saving and reloading a checkpoint. For ViT-L/16, one step of loading, forward pass, loss and backward pass completed; the optimizer update and checkpoint saving were skipped because of limited memory. Not tested: GPU training with CUDA 12.6 and BF16, multi-GPU training, the real datasets, fine-tuning and evaluation. vjepa2 uses PyTorch functions that are marked for removal, so the torch version should be fixed to 2.13.0.\n\niopath: maintained by Meta and active (source scored 1). Version 0.1.10 is published only as source, so it is built during installation.\n\nwandb 0.30.0 is requested on the form, but its online tracking cannot be used because Shaheen III has no internet access. MLflow, which is already in the KSL base image, is proposed as an alternative, pending the PI's agreement. The wandb scores cover the package itself, not its use on Shaheen III.\n\nDiving48: the form lists it as Open Access public data, but no license or terms of use are stated on the official page (license scored 5, so the datasets section does not pass until this is resolved). The authors offer it for public download and ask users to cite their paper, which is not a license. The clips come from third-party competition videos. The PI's team is asked for a license or written permission from the authors. The form names MIT as its origin; the dataset is from the University of California San Diego.\n\nFineGym: owned by The Chinese University of Hong Kong. All authors are listed under the CUHK-SenseTime Joint Lab, and SenseTime partly funded the work (D5+M scored 3). SenseTime was added to the US Entity List in 2019; its current status is to be checked. The PI's confirmation of no collaboration is needed. The category lists were screened and 22 randomly chosen video thumbnails were viewed; only gymnastics content was seen. The videos themselves were not inspected (sample inspection scored 3). Annotations are CC BY-NC 4.0 (license scored 3).\n\nSomething-Something V2: Qualcomm's research license allows internal, non-profit research only. The data may not be shared, or combined with other parties' data (license scored 3). The group is asked to confirm that it has accepted the license.\n\nPE Video Dataset: CC BY-NC 4.0, non-commercial use only (license scored 3). The dataset card does not say where the videos came from.\n\nKinetics-400: annotations are under CC BY 4.0, which requires attribution (license scored 2). The form cites the Kinetics-700 paper; the correct one is arXiv:1705.06950.\n\nV-JEPA 2: the form confirms training from scratch, with no pre-trained checkpoints. The FLOPs estimate is far below 10^27.",
+  "recommendation": "Recommended for approval, except FineGym (until the PI confirms no collaboration) and Diving48 (until the authors give a license or written permission), with the following conditions:\n\n- Container: KSL builds the project image on krccl/sh3-pytorch-gpu:25.03 with the vjepa2 requirements. Any package the PI adds beyond these is reviewed before the build, and the final image is scanned with Trivy before use.\n- MLflow and pillow: KSL updates MLflow from 3.10.1 to 3.18.0 and pillow to 13.0.0 when building the project image, and checks that they work with the base image.\n- PyTorch and torchvision: KSL installs torch 2.13.0 and torchvision 0.28.0 (CUDA 12.6 builds for ARM64) in the project image instead of PyTorch 2.7.0a0 from the base image, because of CVE-2026-24747, and tests them on the GPU nodes. If they do not work there, the dependencies scores must be reviewed again.\n- Checkpoints: only load checkpoints created by the project or reviewed in advance.\n- decord2: use decord2 3.4.0 instead of decord 0.6.0, which has no ARM64 build. The PI needs to agree to this change because decord2 is not on the form. Only decode the reviewed datasets, because of the CVEs in the bundled FFmpeg 8.1.1, and check the GPL terms before sharing the image outside KAUST.\n- GPU test: before production runs, KSL runs vjepa2 in the project image on the GPU nodes with a few real clips, covering BF16 and multi-GPU training. The torch version stays fixed at 2.13.0.\n- vjepa2: fix the version to commit 204698b instead of the main branch.\n- Kinetics-700: confirm the version (2019 or 2020) with the PI's team before the data is moved.\n- wandb: online tracking cannot be used on Shaheen III. MLflow is proposed as an alternative, and the PI needs to agree to this change.\n- Shaheen III has no internet access: stage all data in advance. The form confirms training from scratch; any pre-trained checkpoints would need a change request.\n- transformers: use 5.27.1 instead of 5.19.0 (the version on the form), because of CVE-2026-145808. The PI needs to agree to this version change.\n- Diving48: do not move or use until the authors give a license or written permission, because no license is stated.\n- FineGym: do not use until the PI confirms there is no collaboration with The Chinese University of Hong Kong or SenseTime. Non-commercial use only.\n- Something-Something V2: do not move the data until the group confirms that it has accepted Qualcomm's research license. Non-profit research only, and no sharing of the data.\n- PE Video Dataset: non-commercial use only.",
+  "addenda": [],
+  "monitoring": [
+    {
+      "section": "datasets_user_files",
+      "location": "Datasets & User Files",
+      "artifact_name": "Diving48",
+      "flagged_date": "2026-12-30 14:08:52",
+      "notes": [
+        {
+          "timestamp": "2026-12-30 14:09:07",
+          "text": "No license."
+        }
+      ]
+    },
+    {
+      "section": "datasets_user_files",
+      "location": "Datasets & User Files",
+      "artifact_name": "FineGym",
+      "flagged_date": "2026-12-29 16:30:00",
+      "notes": [
+        {
+          "timestamp": "2026-12-29 16:30:00",
+          "text": "D5+M affiliation (The Chinese University of Hong Kong; partly funded by SenseTime). The PI needs to confirm there is no collaboration with them."
+        }
+      ]
+    }
+  ],
+  "_submission_history": [
+    {
+      "timestamp": "2026-12-29T11:07:39.690257",
+      "action": "resubmission"
+    }
+  ]
+}
